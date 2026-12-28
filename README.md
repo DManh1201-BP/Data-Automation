@@ -23,7 +23,8 @@ Tài liệu thử nghiệm nằm ở `samples/documents`, file Excel mẫu ở `
 | Classify and extract | A JSON profile per document type (`config/profiles`) lists labels, columns and rules: invoice, stock slip, administrative form, data table. |
 | Check | Missing values, wrong formats, tax code check digit, arithmetic (quantity × price, sums, VAT), duplicate rows and documents. |
 | Review | Original page and data side by side; the source of each value is highlighted. Errors block approval. |
-| Export | Fills prepared blank rows, inserts more above the total row if needed, and moves every formula, chart, format and named range with them. The uploaded workbook is never overwritten. |
+| Write to a register | Link an Excel file on this computer once. Each approved document then becomes a new row in that same file with one click. A copy of the file is kept before every write, and writing stops if the file is open in Excel or its headings changed. |
+| Export a copy | Fills prepared blank rows, inserts more above the total row if needed, and moves every formula, chart, format and named range with them. The uploaded workbook is never overwritten. |
 
 ## Structure
 
@@ -42,9 +43,10 @@ tests/e2e         browser test        tests/eval-data  synthetic documents with 
 ```
 dotnet test tests/Idp.Tests
 dotnet run --project tests/Idp.Bench          # needs Tesseract and Poppler
-npm install --prefix frontend
-npm run dev --prefix frontend                 # with the API running on port 5080
-npm run build --prefix frontend               # writes to src/Idp.Api/wwwroot
+cd frontend
+npm install
+npm run dev                                   # with the API running on port 5080
+npm run build                                 # writes to src/Idp.Api/wwwroot
 ```
 
 ## Optional AI step
