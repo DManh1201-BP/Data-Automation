@@ -3,42 +3,50 @@
   "type": "invoice",
   "layout": 0,
   "fields": {
-   "invoiceNumber": "00046746",
-   "invoiceSeries": "1C25TCC",
-   "issueDate": "2025-06-04",
-   "sellerName": "Công ty TNHH Xây dựng Trường Phát Mẫu",
-   "sellerTaxCode": "0373091144",
-   "buyerName": "Công ty TNHH Thiết bị Văn phòng Ánh Dương Mẫu",
-   "buyerTaxCode": "0317075364",
-   "subtotal": 115027400,
+   "invoiceNumber": "00043292",
+   "invoiceSeries": "1C25TCB",
+   "issueDate": "2025-09-22",
+   "sellerName": "Công ty Cổ phần Thực phẩm Cánh Đồng Mẫu",
+   "sellerTaxCode": "0320148728",
+   "buyerName": "Công ty TNHH Dịch vụ Hoa Sen Mẫu",
+   "buyerTaxCode": "0302727257",
+   "subtotal": 35952200,
    "vatRate": 10,
-   "vatAmount": 11502740,
-   "totalAmount": 126530140
+   "vatAmount": 3595220,
+   "totalAmount": 39547420
   },
   "rows": [
    {
     "stt": 1,
     "itemName": "Cáp mạng Cat6",
     "unit": "Mét",
-    "quantity": 27,
+    "quantity": 21,
     "unitPrice": 8200,
-    "amount": 221400
+    "amount": 172200
    },
    {
     "stt": 2,
-    "itemName": "Sổ tay bìa cứng",
-    "unit": "Quyển",
-    "quantity": 37,
-    "unitPrice": 38000,
-    "amount": 1406000
+    "itemName": "Giấy in A4 Double A 70gsm",
+    "unit": "Ream",
+    "quantity": 7,
+    "unitPrice": 78000,
+    "amount": 546000
    },
    {
     "stt": 3,
-    "itemName": "Màn hình LCD 24 inch",
+    "itemName": "Bìa hồ sơ nhựa",
     "unit": "Cái",
     "quantity": 36,
-    "unitPrice": 3150000,
-    "amount": 113400000
+    "unitPrice": 6500,
+    "amount": 234000
+   },
+   {
+    "stt": 4,
+    "itemName": "Mực in laser HP 12A",
+    "unit": "Hộp",
+    "quantity": 28,
+    "unitPrice": 1250000,
+    "amount": 35000000
    }
   ]
  },
@@ -46,34 +54,34 @@
   "type": "invoice",
   "layout": 1,
   "fields": {
-   "invoiceNumber": "00067894",
-   "invoiceSeries": "1C26TDE",
-   "issueDate": "2026-11-05",
-   "sellerName": "Công ty Cổ phần Vật tư Đông Hải Mẫu",
-   "sellerTaxCode": "0369871688",
-   "buyerName": "Công ty TNHH Thương mại Sao Mẫu",
-   "buyerTaxCode": "0397684697",
-   "subtotal": 6072000,
+   "invoiceNumber": "00035219",
+   "invoiceSeries": "1C26TCH",
+   "issueDate": "2026-12-23",
+   "sellerName": "Công ty Cổ phần Thực phẩm Cánh Đồng Mẫu",
+   "sellerTaxCode": "0370230008",
+   "buyerName": "Công ty Cổ phần Bình Minh Giả Định",
+   "buyerTaxCode": "0384329039",
+   "subtotal": 19888000,
    "vatRate": 10,
-   "vatAmount": 607200,
-   "totalAmount": 6679200
+   "vatAmount": 1988800,
+   "totalAmount": 21876800
   },
   "rows": [
    {
     "stt": 1,
-    "itemName": "Sổ tay bìa cứng",
-    "unit": "Quyển",
-    "quantity": 24,
-    "unitPrice": 38000,
-    "amount": 912000
+    "itemName": "Màn hình LCD 24 inch",
+    "unit": "Cái",
+    "quantity": 6,
+    "unitPrice": 3150000,
+    "amount": 18900000
    },
    {
     "stt": 2,
-    "itemName": "Cà phê rang xay",
-    "unit": "Kg",
-    "quantity": 24,
-    "unitPrice": 215000,
-    "amount": 5160000
+    "itemName": "Sổ tay bìa cứng",
+    "unit": "Quyển",
+    "quantity": 26,
+    "unitPrice": 38000,
+    "amount": 988000
    }
   ]
  },
@@ -81,66 +89,34 @@
   "type": "invoice",
   "layout": 0,
   "fields": {
-   "invoiceNumber": "00047178",
-   "invoiceSeries": "1C25TED",
-   "issueDate": "2025-03-25",
-   "sellerName": "Công ty TNHH Thiết bị Văn phòng Ánh Dương Mẫu",
-   "sellerTaxCode": "0348876639",
-   "buyerName": "Công ty Cổ phần Vật tư Đông Hải Mẫu",
-   "buyerTaxCode": "0344002975",
-   "subtotal": 39330100,
+   "invoiceNumber": "00071736",
+   "invoiceSeries": "1C26THC",
+   "issueDate": "2026-01-14",
+   "sellerName": "Công ty TNHH Dịch vụ Hoa Sen Mẫu",
+   "sellerTaxCode": "0369049703",
+   "buyerName": "Công ty Cổ phần Bình Minh Giả Định",
+   "buyerTaxCode": "0387412648",
+   "subtotal": 25872000,
    "vatRate": 10,
-   "vatAmount": 3933010,
-   "totalAmount": 43263110
+   "vatAmount": 2587200,
+   "totalAmount": 28459200
   },
   "rows": [
    {
     "stt": 1,
     "itemName": "Nước khoáng 500ml",
     "unit": "Thùng",
-    "quantity": 10,
+    "quantity": 7,
     "unitPrice": 96000,
-    "amount": 960000
+    "amount": 672000
    },
    {
     "stt": 2,
-    "itemName": "Bút bi Thiên Long TL-027",
-    "unit": "Cây",
-    "quantity": 31,
-    "unitPrice": 4500,
-    "amount": 139500
-   },
-   {
-    "stt": 3,
-    "itemName": "Cà phê rang xay",
-    "unit": "Kg",
-    "quantity": 15,
-    "unitPrice": 215000,
-    "amount": 3225000
-   },
-   {
-    "stt": 4,
-    "itemName": "Cáp mạng Cat6",
-    "unit": "Mét",
+    "itemName": "Màn hình LCD 24 inch",
+    "unit": "Cái",
     "quantity": 8,
-    "unitPrice": 8200,
-    "amount": 65600
-   },
-   {
-    "stt": 5,
-    "itemName": "Chuột không dây",
-    "unit": "Cái",
-    "quantity": 30,
-    "unitPrice": 245000,
-    "amount": 7350000
-   },
-   {
-    "stt": 6,
-    "itemName": "Bàn phím cơ",
-    "unit": "Cái",
-    "quantity": 31,
-    "unitPrice": 890000,
-    "amount": 27590000
+    "unitPrice": 3150000,
+    "amount": 25200000
    }
   ]
  },
@@ -148,66 +124,42 @@
   "type": "invoice",
   "layout": 1,
   "fields": {
-   "invoiceNumber": "00046826",
-   "invoiceSeries": "1C26THH",
-   "issueDate": "2026-02-26",
-   "sellerName": "Công ty Cổ phần Vật tư Đông Hải Mẫu",
-   "sellerTaxCode": "0310798195",
-   "buyerName": "Công ty TNHH Thương mại Sao Mẫu",
-   "buyerTaxCode": "0333190847",
-   "subtotal": 93772500,
+   "invoiceNumber": "00078858",
+   "invoiceSeries": "1C26TAE",
+   "issueDate": "2026-07-09",
+   "sellerName": "Công ty TNHH Xây dựng Trường Phát Mẫu",
+   "sellerTaxCode": "0323184315",
+   "buyerName": "Công ty Cổ phần Vật tư Đông Hải Mẫu",
+   "buyerTaxCode": "0364491869",
+   "subtotal": 11438000,
    "vatRate": 8,
-   "vatAmount": 7501800,
-   "totalAmount": 101274300
+   "vatAmount": 915040,
+   "totalAmount": 12353040
   },
   "rows": [
    {
     "stt": 1,
-    "itemName": "Bàn làm việc gỗ ép 1m2",
-    "unit": "Cái",
-    "quantity": 18,
-    "unitPrice": 1850000,
-    "amount": 33300000
+    "itemName": "Cà phê rang xay",
+    "unit": "Kg",
+    "quantity": 8,
+    "unitPrice": 215000,
+    "amount": 1720000
    },
    {
     "stt": 2,
-    "itemName": "Bàn phím cơ",
-    "unit": "Cái",
-    "quantity": 32,
-    "unitPrice": 890000,
-    "amount": 28480000
+    "itemName": "Băng keo trong",
+    "unit": "Cuộn",
+    "quantity": 39,
+    "unitPrice": 12000,
+    "amount": 468000
    },
    {
     "stt": 3,
-    "itemName": "Mực in laser HP 12A",
-    "unit": "Hộp",
-    "quantity": 24,
-    "unitPrice": 1250000,
-    "amount": 30000000
-   },
-   {
-    "stt": 4,
-    "itemName": "Chuột không dây",
+    "itemName": "Bàn làm việc gỗ ép 1m2",
     "unit": "Cái",
-    "quantity": 7,
-    "unitPrice": 245000,
-    "amount": 1715000
-   },
-   {
-    "stt": 5,
-    "itemName": "Băng keo trong",
-    "unit": "Cuộn",
-    "quantity": 13,
-    "unitPrice": 12000,
-    "amount": 156000
-   },
-   {
-    "stt": 6,
-    "itemName": "Bút bi Thiên Long TL-027",
-    "unit": "Cây",
-    "quantity": 27,
-    "unitPrice": 4500,
-    "amount": 121500
+    "quantity": 5,
+    "unitPrice": 1850000,
+    "amount": 9250000
    }
   ]
  },
@@ -215,42 +167,34 @@
   "type": "invoice",
   "layout": 0,
   "fields": {
-   "invoiceNumber": "00045485",
-   "invoiceSeries": "1C26TAA",
-   "issueDate": "2026-10-19",
-   "sellerName": "Công ty TNHH Thương mại Sao Mẫu",
-   "sellerTaxCode": "0322948663",
-   "buyerName": "Công ty Cổ phần Vật tư Đông Hải Mẫu",
-   "buyerTaxCode": "0328360162",
-   "subtotal": 154468500,
-   "vatRate": 10,
-   "vatAmount": 15446850,
-   "totalAmount": 169915350
+   "invoiceNumber": "00053829",
+   "invoiceSeries": "1C26TAD",
+   "issueDate": "2026-08-18",
+   "sellerName": "Công ty TNHH Dịch vụ Hoa Sen Mẫu",
+   "sellerTaxCode": "0337116643",
+   "buyerName": "Công ty TNHH Thương mại Sao Mẫu",
+   "buyerTaxCode": "0381625449",
+   "subtotal": 577600,
+   "vatRate": 8,
+   "vatAmount": 46208,
+   "totalAmount": 623808
   },
   "rows": [
    {
     "stt": 1,
-    "itemName": "Màn hình LCD 24 inch",
-    "unit": "Cái",
+    "itemName": "Cáp mạng Cat6",
+    "unit": "Mét",
     "quantity": 38,
-    "unitPrice": 3150000,
-    "amount": 119700000
+    "unitPrice": 8200,
+    "amount": 311600
    },
    {
     "stt": 2,
-    "itemName": "Bìa hồ sơ nhựa",
-    "unit": "Cái",
-    "quantity": 9,
-    "unitPrice": 6500,
-    "amount": 58500
-   },
-   {
-    "stt": 3,
-    "itemName": "Bàn phím cơ",
-    "unit": "Cái",
-    "quantity": 39,
-    "unitPrice": 890000,
-    "amount": 34710000
+    "itemName": "Sổ tay bìa cứng",
+    "unit": "Quyển",
+    "quantity": 7,
+    "unitPrice": 38000,
+    "amount": 266000
    }
   ]
  },
@@ -258,42 +202,66 @@
   "type": "invoice",
   "layout": 1,
   "fields": {
-   "invoiceNumber": "00069863",
-   "invoiceSeries": "1C25TCD",
-   "issueDate": "2025-10-15",
+   "invoiceNumber": "00040293",
+   "invoiceSeries": "1C25TEE",
+   "issueDate": "2025-02-18",
    "sellerName": "Công ty TNHH Thiết bị Văn phòng Ánh Dương Mẫu",
-   "sellerTaxCode": "0318603200",
-   "buyerName": "Công ty Cổ phần Bình Minh Giả Định",
-   "buyerTaxCode": "0383822266",
-   "subtotal": 126372600,
-   "vatRate": 10,
-   "vatAmount": 12637260,
-   "totalAmount": 139009860
+   "sellerTaxCode": "0329617854",
+   "buyerName": "Công ty Cổ phần Vật tư Đông Hải Mẫu",
+   "buyerTaxCode": "0377263482",
+   "subtotal": 127582000,
+   "vatRate": 8,
+   "vatAmount": 10206560,
+   "totalAmount": 137788560
   },
   "rows": [
    {
     "stt": 1,
-    "itemName": "Cáp mạng Cat6",
-    "unit": "Mét",
-    "quantity": 28,
-    "unitPrice": 8200,
-    "amount": 229600
+    "itemName": "Giấy in A4 Double A 70gsm",
+    "unit": "Ream",
+    "quantity": 21,
+    "unitPrice": 78000,
+    "amount": 1638000
    },
    {
     "stt": 2,
-    "itemName": "Màn hình LCD 24 inch",
+    "itemName": "Chuột không dây",
     "unit": "Cái",
-    "quantity": 40,
-    "unitPrice": 3150000,
-    "amount": 126000000
+    "quantity": 18,
+    "unitPrice": 245000,
+    "amount": 4410000
    },
    {
     "stt": 3,
-    "itemName": "Bìa hồ sơ nhựa",
+    "itemName": "Nước khoáng 500ml",
+    "unit": "Thùng",
+    "quantity": 14,
+    "unitPrice": 96000,
+    "amount": 1344000
+   },
+   {
+    "stt": 4,
+    "itemName": "Màn hình LCD 24 inch",
     "unit": "Cái",
-    "quantity": 22,
-    "unitPrice": 6500,
-    "amount": 143000
+    "quantity": 38,
+    "unitPrice": 3150000,
+    "amount": 119700000
+   },
+   {
+    "stt": 5,
+    "itemName": "Cà phê rang xay",
+    "unit": "Kg",
+    "quantity": 2,
+    "unitPrice": 215000,
+    "amount": 430000
+   },
+   {
+    "stt": 6,
+    "itemName": "Băng keo trong",
+    "unit": "Cuộn",
+    "quantity": 5,
+    "unitPrice": 12000,
+    "amount": 60000
    }
   ]
  },
@@ -301,51 +269,78 @@
   "type": "warehouse_slip",
   "layout": 0,
   "fields": {
-   "slipNumber": "PXK0836",
-   "slipDate": "2026-03-10",
-   "slipType": "Xuất",
-   "organization": "Công ty TNHH Thương mại Sao Mẫu",
-   "partner": "Vũ Thị Phúc",
-   "warehouse": "Kho Vật Tư 2",
-   "reason": "Xuất hàng cho phòng ban",
-   "totalAmount": 67139000
+   "slipNumber": "PNK0979",
+   "slipDate": "2026-03-01",
+   "slipType": "Nhập",
+   "organization": "Công ty Cổ phần Vật tư Đông Hải Mẫu",
+   "partner": "Vũ Thu Sơn",
+   "warehouse": "Kho Tổng",
+   "reason": "Nhập hàng theo hợp đồng",
+   "totalAmount": 54190500
   },
   "rows": [
    {
     "stt": 1,
-    "itemName": "Bàn làm việc gỗ ép 1m2",
-    "unit": "Cái",
-    "quantity": 19,
-    "unitPrice": 1850000,
-    "amount": 35150000,
-    "itemCode": "VT968"
+    "itemName": "Bút bi Thiên Long TL-027",
+    "unit": "Cây",
+    "quantity": 35,
+    "unitPrice": 4500,
+    "amount": 157500,
+    "itemCode": "VT771"
    },
    {
     "stt": 2,
-    "itemName": "Bàn phím cơ",
-    "unit": "Cái",
-    "quantity": 30,
-    "unitPrice": 890000,
-    "amount": 26700000,
-    "itemCode": "VT319"
+    "itemName": "Sổ tay bìa cứng",
+    "unit": "Quyển",
+    "quantity": 9,
+    "unitPrice": 38000,
+    "amount": 342000,
+    "itemCode": "VT871"
    },
    {
     "stt": 3,
-    "itemName": "Băng keo trong",
-    "unit": "Cuộn",
-    "quantity": 12,
-    "unitPrice": 12000,
-    "amount": 144000,
-    "itemCode": "VT336"
+    "itemName": "Bìa hồ sơ nhựa",
+    "unit": "Cái",
+    "quantity": 38,
+    "unitPrice": 6500,
+    "amount": 247000,
+    "itemCode": "VT635"
    },
    {
     "stt": 4,
     "itemName": "Chuột không dây",
     "unit": "Cái",
-    "quantity": 21,
+    "quantity": 28,
     "unitPrice": 245000,
-    "amount": 5145000,
-    "itemCode": "VT105"
+    "amount": 6860000,
+    "itemCode": "VT659"
+   },
+   {
+    "stt": 5,
+    "itemName": "Giấy in A4 Double A 70gsm",
+    "unit": "Ream",
+    "quantity": 20,
+    "unitPrice": 78000,
+    "amount": 1560000,
+    "itemCode": "VT765"
+   },
+   {
+    "stt": 6,
+    "itemName": "Băng keo trong",
+    "unit": "Cuộn",
+    "quantity": 2,
+    "unitPrice": 12000,
+    "amount": 24000,
+    "itemCode": "VT797"
+   },
+   {
+    "stt": 7,
+    "itemName": "Mực in laser HP 12A",
+    "unit": "Hộp",
+    "quantity": 36,
+    "unitPrice": 1250000,
+    "amount": 45000000,
+    "itemCode": "VT680"
    }
   ]
  },
@@ -353,78 +348,42 @@
   "type": "warehouse_slip",
   "layout": 1,
   "fields": {
-   "slipNumber": "PXK0577",
-   "slipDate": "2026-06-21",
-   "slipType": "Xuất",
+   "slipNumber": "PNK0731",
+   "slipDate": "2026-11-24",
+   "slipType": "Nhập",
    "organization": "Công ty TNHH Dịch vụ Hoa Sen Mẫu",
-   "partner": "Đặng Thanh Sơn",
-   "warehouse": "Kho Vật Tư 2",
-   "reason": "Xuất hàng cho phòng ban",
-   "totalAmount": 67893600
+   "partner": "Lê Minh Nam",
+   "warehouse": "Kho Bình Tân",
+   "reason": "Nhập hàng theo hợp đồng",
+   "totalAmount": 784000
   },
   "rows": [
    {
     "stt": 1,
-    "itemName": "Băng keo trong",
-    "unit": "Cuộn",
-    "quantity": 36,
-    "unitPrice": 12000,
-    "amount": 432000,
-    "itemCode": "VT786"
+    "itemName": "Cáp mạng Cat6",
+    "unit": "Mét",
+    "quantity": 40,
+    "unitPrice": 8200,
+    "amount": 328000,
+    "itemCode": "VT965"
    },
    {
     "stt": 2,
-    "itemName": "Nước khoáng 500ml",
-    "unit": "Thùng",
-    "quantity": 37,
-    "unitPrice": 96000,
-    "amount": 3552000,
-    "itemCode": "VT669"
+    "itemName": "Băng keo trong",
+    "unit": "Cuộn",
+    "quantity": 19,
+    "unitPrice": 12000,
+    "amount": 228000,
+    "itemCode": "VT891"
    },
    {
     "stt": 3,
-    "itemName": "Mực in laser HP 12A",
-    "unit": "Hộp",
-    "quantity": 35,
-    "unitPrice": 1250000,
-    "amount": 43750000,
-    "itemCode": "VT235"
-   },
-   {
-    "stt": 4,
-    "itemName": "Giấy in A4 Double A 70gsm",
-    "unit": "Ream",
-    "quantity": 14,
-    "unitPrice": 78000,
-    "amount": 1092000,
-    "itemCode": "VT203"
-   },
-   {
-    "stt": 5,
-    "itemName": "Ghế xoay văn phòng",
-    "unit": "Cái",
-    "quantity": 8,
-    "unitPrice": 1290000,
-    "amount": 10320000,
-    "itemCode": "VT900"
-   },
-   {
-    "stt": 6,
-    "itemName": "Cà phê rang xay",
-    "unit": "Kg",
-    "quantity": 40,
-    "unitPrice": 215000,
-    "amount": 8600000,
-    "itemCode": "VT370"
-   },
-   {
-    "stt": 7,
-    "itemName": "Cáp mạng Cat6",
-    "unit": "Mét",
-    "quantity": 18,
-    "unitPrice": 8200,
-    "amount": 147600,
-    "itemCode": "VT198"
+    "itemName": "Sổ tay bìa cứng",
+    "unit": "Quyển",
+    "quantity": 6,
+    "unitPrice": 38000,
+    "amount": 228000,
+    "itemCode": "VT587"
    }
   ]
  },
@@ -432,51 +391,60 @@
   "type": "warehouse_slip",
   "layout": 0,
   "fields": {
-   "slipNumber": "PNK0065",
-   "slipDate": "2026-01-22",
+   "slipNumber": "PNK0148",
+   "slipDate": "2025-05-10",
    "slipType": "Nhập",
-   "organization": "Công ty TNHH Thương mại Sao Mẫu",
-   "partner": "Huỳnh Minh Hương",
+   "organization": "Công ty Cổ phần Vật tư Đông Hải Mẫu",
+   "partner": "Nguyễn Hữu Yến",
    "warehouse": "Kho Vật Tư 2",
    "reason": "Nhập hàng theo hợp đồng",
-   "totalAmount": 18621000
+   "totalAmount": 55853500
   },
   "rows": [
    {
     "stt": 1,
-    "itemName": "Nước khoáng 500ml",
-    "unit": "Thùng",
-    "quantity": 21,
-    "unitPrice": 96000,
-    "amount": 2016000,
-    "itemCode": "VT521"
+    "itemName": "Sổ tay bìa cứng",
+    "unit": "Quyển",
+    "quantity": 30,
+    "unitPrice": 38000,
+    "amount": 1140000,
+    "itemCode": "VT629"
    },
    {
     "stt": 2,
-    "itemName": "Sổ tay bìa cứng",
-    "unit": "Quyển",
-    "quantity": 18,
-    "unitPrice": 38000,
-    "amount": 684000,
-    "itemCode": "VT987"
+    "itemName": "Bàn phím cơ",
+    "unit": "Cái",
+    "quantity": 33,
+    "unitPrice": 890000,
+    "amount": 29370000,
+    "itemCode": "VT700"
    },
    {
     "stt": 3,
-    "itemName": "Bút bi Thiên Long TL-027",
-    "unit": "Cây",
-    "quantity": 38,
-    "unitPrice": 4500,
-    "amount": 171000,
-    "itemCode": "VT895"
+    "itemName": "Bàn làm việc gỗ ép 1m2",
+    "unit": "Cái",
+    "quantity": 13,
+    "unitPrice": 1850000,
+    "amount": 24050000,
+    "itemCode": "VT649"
    },
    {
     "stt": 4,
-    "itemName": "Màn hình LCD 24 inch",
+    "itemName": "Bìa hồ sơ nhựa",
     "unit": "Cái",
-    "quantity": 5,
-    "unitPrice": 3150000,
-    "amount": 15750000,
-    "itemCode": "VT363"
+    "quantity": 31,
+    "unitPrice": 6500,
+    "amount": 201500,
+    "itemCode": "VT227"
+   },
+   {
+    "stt": 5,
+    "itemName": "Giấy in A4 Double A 70gsm",
+    "unit": "Ream",
+    "quantity": 14,
+    "unitPrice": 78000,
+    "amount": 1092000,
+    "itemCode": "VT706"
    }
   ]
  },
@@ -484,60 +452,69 @@
   "type": "warehouse_slip",
   "layout": 1,
   "fields": {
-   "slipNumber": "PNK0609",
-   "slipDate": "2025-04-04",
+   "slipNumber": "PNK0410",
+   "slipDate": "2025-03-14",
    "slipType": "Nhập",
-   "organization": "Công ty Cổ phần Vật tư Đông Hải Mẫu",
-   "partner": "Phan Ngọc Thảo",
-   "warehouse": "Kho Bình Tân",
+   "organization": "Công ty Cổ phần Thực phẩm Cánh Đồng Mẫu",
+   "partner": "Phạm Minh Bình",
+   "warehouse": "Kho Vật Tư 2",
    "reason": "Nhập hàng theo hợp đồng",
-   "totalAmount": 126959500
+   "totalAmount": 140650500
   },
   "rows": [
    {
     "stt": 1,
-    "itemName": "Bút bi Thiên Long TL-027",
-    "unit": "Cây",
-    "quantity": 23,
-    "unitPrice": 4500,
-    "amount": 103500,
-    "itemCode": "VT536"
+    "itemName": "Mực in laser HP 12A",
+    "unit": "Hộp",
+    "quantity": 12,
+    "unitPrice": 1250000,
+    "amount": 15000000,
+    "itemCode": "VT646"
    },
    {
     "stt": 2,
-    "itemName": "Sổ tay bìa cứng",
-    "unit": "Quyển",
-    "quantity": 21,
-    "unitPrice": 38000,
-    "amount": 798000,
-    "itemCode": "VT792"
+    "itemName": "Băng keo trong",
+    "unit": "Cuộn",
+    "quantity": 4,
+    "unitPrice": 12000,
+    "amount": 48000,
+    "itemCode": "VT400"
    },
    {
     "stt": 3,
-    "itemName": "Nước khoáng 500ml",
-    "unit": "Thùng",
-    "quantity": 30,
-    "unitPrice": 96000,
-    "amount": 2880000,
-    "itemCode": "VT999"
+    "itemName": "Cà phê rang xay",
+    "unit": "Kg",
+    "quantity": 19,
+    "unitPrice": 215000,
+    "amount": 4085000,
+    "itemCode": "VT748"
    },
    {
     "stt": 4,
-    "itemName": "Màn hình LCD 24 inch",
+    "itemName": "Bàn làm việc gỗ ép 1m2",
     "unit": "Cái",
-    "quantity": 39,
-    "unitPrice": 3150000,
-    "amount": 122850000,
-    "itemCode": "VT222"
+    "quantity": 35,
+    "unitPrice": 1850000,
+    "amount": 64750000,
+    "itemCode": "VT598"
    },
    {
     "stt": 5,
-    "itemName": "Cáp mạng Cat6",
-    "unit": "Mét",
-    "quantity": 40,
-    "unitPrice": 8200,
-    "amount": 328000,
-    "itemCode": "VT802"
+    "itemName": "Màn hình LCD 24 inch",
+    "unit": "Cái",
+    "quantity": 18,
+    "unitPrice": 3150000,
+    "amount": 56700000,
+    "itemCode": "VT195"
+   },
+   {
+    "stt": 6,
+    "itemName": "Bút bi Thiên Long TL-027",
+    "unit": "Cây",
+    "quantity": 15,
+    "unitPrice": 4500,
+    "amount": 67500,
+    "itemCode": "VT535"
    }
   ]
  },
@@ -545,60 +522,51 @@
   "type": "warehouse_slip",
   "layout": 0,
   "fields": {
-   "slipNumber": "PXK0203",
-   "slipDate": "2026-07-09",
-   "slipType": "Xuất",
-   "organization": "Công ty TNHH Thiết bị Văn phòng Ánh Dương Mẫu",
-   "partner": "Huỳnh Khánh An",
-   "warehouse": "Kho Vật Tư 2",
-   "reason": "Xuất hàng cho phòng ban",
-   "totalAmount": 9160000
+   "slipNumber": "PNK0038",
+   "slipDate": "2026-06-10",
+   "slipType": "Nhập",
+   "organization": "Công ty TNHH Xây dựng Trường Phát Mẫu",
+   "partner": "Võ Văn Quân",
+   "warehouse": "Kho Tổng",
+   "reason": "Nhập hàng theo hợp đồng",
+   "totalAmount": 76618500
   },
   "rows": [
    {
     "stt": 1,
-    "itemName": "Giấy in A4 Double A 70gsm",
-    "unit": "Ream",
-    "quantity": 19,
-    "unitPrice": 78000,
-    "amount": 1482000,
-    "itemCode": "VT157"
+    "itemName": "Bàn làm việc gỗ ép 1m2",
+    "unit": "Cái",
+    "quantity": 39,
+    "unitPrice": 1850000,
+    "amount": 72150000,
+    "itemCode": "VT844"
    },
    {
     "stt": 2,
-    "itemName": "Cà phê rang xay",
-    "unit": "Kg",
-    "quantity": 22,
-    "unitPrice": 215000,
-    "amount": 4730000,
-    "itemCode": "VT838"
+    "itemName": "Nước khoáng 500ml",
+    "unit": "Thùng",
+    "quantity": 11,
+    "unitPrice": 96000,
+    "amount": 1056000,
+    "itemCode": "VT704"
    },
    {
     "stt": 3,
-    "itemName": "Băng keo trong",
-    "unit": "Cuộn",
-    "quantity": 19,
-    "unitPrice": 12000,
-    "amount": 228000,
-    "itemCode": "VT215"
+    "itemName": "Chuột không dây",
+    "unit": "Cái",
+    "quantity": 13,
+    "unitPrice": 245000,
+    "amount": 3185000,
+    "itemCode": "VT322"
    },
    {
     "stt": 4,
-    "itemName": "Chuột không dây",
+    "itemName": "Bìa hồ sơ nhựa",
     "unit": "Cái",
-    "quantity": 8,
-    "unitPrice": 245000,
-    "amount": 1960000,
-    "itemCode": "VT266"
-   },
-   {
-    "stt": 5,
-    "itemName": "Sổ tay bìa cứng",
-    "unit": "Quyển",
-    "quantity": 20,
-    "unitPrice": 38000,
-    "amount": 760000,
-    "itemCode": "VT733"
+    "quantity": 35,
+    "unitPrice": 6500,
+    "amount": 227500,
+    "itemCode": "VT855"
    }
   ]
  },
@@ -606,42 +574,78 @@
   "type": "warehouse_slip",
   "layout": 1,
   "fields": {
-   "slipNumber": "PNK0794",
-   "slipDate": "2026-06-17",
+   "slipNumber": "PNK0483",
+   "slipDate": "2026-02-05",
    "slipType": "Nhập",
-   "organization": "Công ty Cổ phần Bình Minh Giả Định",
-   "partner": "Hồ Đức Tuấn",
+   "organization": "Công ty Cổ phần Thực phẩm Cánh Đồng Mẫu",
+   "partner": "Vũ Đức Long",
    "warehouse": "Kho Bình Tân",
    "reason": "Nhập hàng theo hợp đồng",
-   "totalAmount": 37106400
+   "totalAmount": 54505700
   },
   "rows": [
    {
     "stt": 1,
-    "itemName": "Chuột không dây",
+    "itemName": "Ghế xoay văn phòng",
     "unit": "Cái",
     "quantity": 23,
-    "unitPrice": 245000,
-    "amount": 5635000,
-    "itemCode": "VT287"
+    "unitPrice": 1290000,
+    "amount": 29670000,
+    "itemCode": "VT138"
    },
    {
     "stt": 2,
-    "itemName": "Cáp mạng Cat6",
-    "unit": "Mét",
-    "quantity": 27,
-    "unitPrice": 8200,
-    "amount": 221400,
-    "itemCode": "VT655"
+    "itemName": "Nước khoáng 500ml",
+    "unit": "Thùng",
+    "quantity": 34,
+    "unitPrice": 96000,
+    "amount": 3264000,
+    "itemCode": "VT201"
    },
    {
     "stt": 3,
-    "itemName": "Mực in laser HP 12A",
-    "unit": "Hộp",
-    "quantity": 25,
-    "unitPrice": 1250000,
-    "amount": 31250000,
-    "itemCode": "VT129"
+    "itemName": "Bàn phím cơ",
+    "unit": "Cái",
+    "quantity": 15,
+    "unitPrice": 890000,
+    "amount": 13350000,
+    "itemCode": "VT361"
+   },
+   {
+    "stt": 4,
+    "itemName": "Bút bi Thiên Long TL-027",
+    "unit": "Cây",
+    "quantity": 19,
+    "unitPrice": 4500,
+    "amount": 85500,
+    "itemCode": "VT547"
+   },
+   {
+    "stt": 5,
+    "itemName": "Chuột không dây",
+    "unit": "Cái",
+    "quantity": 32,
+    "unitPrice": 245000,
+    "amount": 7840000,
+    "itemCode": "VT711"
+   },
+   {
+    "stt": 6,
+    "itemName": "Cáp mạng Cat6",
+    "unit": "Mét",
+    "quantity": 1,
+    "unitPrice": 8200,
+    "amount": 8200,
+    "itemCode": "VT202"
+   },
+   {
+    "stt": 7,
+    "itemName": "Băng keo trong",
+    "unit": "Cuộn",
+    "quantity": 24,
+    "unitPrice": 12000,
+    "amount": 288000,
+    "itemCode": "VT711"
    }
   ]
  },
@@ -649,16 +653,16 @@
   "type": "admin_form",
   "layout": 0,
   "fields": {
-   "fullName": "Bùi Hữu Long",
-   "birthDate": "1987-03-09",
-   "idNumber": "000487645291",
-   "phone": "0928084585",
-   "address": "6 Lý Thường Kiệt, Hà Nội",
-   "position": "Chuyên viên",
-   "department": "Kế toán",
-   "fromDate": "2025-01-16",
-   "toDate": "2025-01-21",
-   "reason": "Khám sức khỏe định kỳ"
+   "fullName": "Lê Khánh Mai",
+   "birthDate": "1998-05-14",
+   "idNumber": "035265046039",
+   "phone": "0968703352",
+   "address": "201 Hai Bà Trưng, TP. Hồ Chí Minh",
+   "position": "Nhân viên",
+   "department": "Hành chính",
+   "fromDate": "2025-07-26",
+   "toDate": "2025-07-28",
+   "reason": "Về quê thăm gia đình"
   },
   "rows": []
  },
@@ -666,16 +670,16 @@
   "type": "admin_form",
   "layout": 1,
   "fields": {
-   "fullName": "Huỳnh Thanh Quân",
-   "birthDate": "1990-05-27",
-   "idNumber": "035577879432",
-   "phone": "0962705860",
-   "address": "89 Lê Lợi, Đà Nẵng",
-   "position": "Nhân viên",
-   "department": "Marketing",
-   "fromDate": "2026-09-12",
-   "toDate": "2026-09-13",
-   "reason": "Giải quyết việc gia đình"
+   "fullName": "Nguyễn Đức Nga",
+   "birthDate": "1985-07-26",
+   "idNumber": "002472780709",
+   "phone": "0951401392",
+   "address": "36 Hai Bà Trưng, Đà Nẵng",
+   "position": "Trưởng nhóm",
+   "department": "Nhân sự",
+   "fromDate": "2025-02-05",
+   "toDate": "2025-02-07",
+   "reason": "Khám sức khỏe định kỳ"
   },
   "rows": []
  },
@@ -683,16 +687,16 @@
   "type": "admin_form",
   "layout": 0,
   "fields": {
-   "fullName": "Đỗ Khánh Khoa",
-   "birthDate": "1992-01-19",
-   "idNumber": "068828112658",
-   "phone": "0944093244",
-   "address": "147 Hai Bà Trưng, Hà Nội",
+   "fullName": "Đặng Đức Lan",
+   "birthDate": "1996-06-14",
+   "idNumber": "073779817893",
+   "phone": "0949357406",
+   "address": "274 Nguyễn Trãi, Đà Nẵng",
    "position": "Trưởng nhóm",
-   "department": "Hành chính",
-   "fromDate": "2025-04-13",
-   "toDate": "2025-04-17",
-   "reason": "Về quê thăm gia đình"
+   "department": "Kỹ thuật",
+   "fromDate": "2025-09-07",
+   "toDate": "2025-09-12",
+   "reason": "Giải quyết việc gia đình"
   },
   "rows": []
  },
@@ -700,16 +704,16 @@
   "type": "admin_form",
   "layout": 1,
   "fields": {
-   "fullName": "Hồ Hữu Hà",
-   "birthDate": "1980-09-24",
-   "idNumber": "025822018051",
-   "phone": "0954382993",
-   "address": "55 Hai Bà Trưng, Cần Thơ",
-   "position": "Chuyên viên",
-   "department": "Kinh doanh",
-   "fromDate": "2025-12-04",
-   "toDate": "2025-12-07",
-   "reason": "Tham dự lễ cưới người thân"
+   "fullName": "Đỗ Hữu Hương",
+   "birthDate": "2003-11-12",
+   "idNumber": "088329543855",
+   "phone": "0919631262",
+   "address": "119 Hai Bà Trưng, Đà Nẵng",
+   "position": "Nhân viên",
+   "department": "Kế toán",
+   "fromDate": "2026-09-24",
+   "toDate": "2026-09-27",
+   "reason": "Về quê thăm gia đình"
   },
   "rows": []
  },
@@ -717,15 +721,15 @@
   "type": "admin_form",
   "layout": 0,
   "fields": {
-   "fullName": "Vũ Thu Dũng",
-   "birthDate": "1987-09-18",
-   "idNumber": "057951117443",
-   "phone": "0925688557",
-   "address": "161 Nguyễn Trãi, Hà Nội",
-   "position": "Trưởng nhóm",
-   "department": "Kỹ thuật",
-   "fromDate": "2025-08-26",
-   "toDate": "2025-08-28",
+   "fullName": "Huỳnh Minh Hương",
+   "birthDate": "2001-09-19",
+   "idNumber": "057620221324",
+   "phone": "0993087588",
+   "address": "202 Lý Thường Kiệt, Hà Nội",
+   "position": "Nhân viên",
+   "department": "Nhân sự",
+   "fromDate": "2025-06-18",
+   "toDate": "2025-06-22",
    "reason": "Tham dự lễ cưới người thân"
   },
   "rows": []
@@ -734,16 +738,16 @@
   "type": "admin_form",
   "layout": 1,
   "fields": {
-   "fullName": "Phan Thanh Giang",
-   "birthDate": "1998-12-15",
-   "idNumber": "026451547428",
-   "phone": "0943528144",
-   "address": "235 Lý Thường Kiệt, Cần Thơ",
-   "position": "Trưởng nhóm",
-   "department": "Hành chính",
-   "fromDate": "2026-01-13",
-   "toDate": "2026-01-18",
-   "reason": "Về quê thăm gia đình"
+   "fullName": "Hoàng Đức Phúc",
+   "birthDate": "2003-09-18",
+   "idNumber": "066943136765",
+   "phone": "0908634974",
+   "address": "33 Nguyễn Trãi, Bình Dương",
+   "position": "Chuyên viên",
+   "department": "Kế toán",
+   "fromDate": "2025-10-12",
+   "toDate": "2025-10-14",
+   "reason": "Giải quyết việc gia đình"
   },
   "rows": []
  },
@@ -751,47 +755,47 @@
   "type": "data_table",
   "layout": 0,
   "fields": {
-   "organization": "Công ty Cổ phần Vật tư Đông Hải Mẫu",
-   "period": "Tháng 08/2025",
-   "preparedBy": "Ngô Thu Nga",
-   "totalPlanned": 2091000000,
-   "totalActual": 2542000000
+   "organization": "Công ty Cổ phần Bình Minh Giả Định",
+   "period": "Tháng 04/2025",
+   "preparedBy": "Trần Minh Mai",
+   "totalPlanned": 1610000000,
+   "totalActual": 3282000000
   },
   "rows": [
    {
     "stt": 1,
     "department": "Nhân sự",
-    "planned": 60000000,
-    "actual": 313000000,
-    "difference": 253000000
+    "planned": 86000000,
+    "actual": 847000000,
+    "difference": 761000000
    },
    {
     "stt": 2,
-    "department": "Marketing",
-    "planned": 622000000,
-    "actual": 758000000,
-    "difference": 136000000
+    "department": "Hành chính",
+    "planned": 288000000,
+    "actual": 732000000,
+    "difference": 444000000
    },
    {
     "stt": 3,
-    "department": "Kế toán",
+    "department": "Kỹ thuật",
     "planned": 308000000,
-    "actual": 173000000,
-    "difference": -135000000
+    "actual": 436000000,
+    "difference": 128000000
    },
    {
     "stt": 4,
     "department": "Kinh doanh",
-    "planned": 392000000,
-    "actual": 632000000,
-    "difference": 240000000
+    "planned": 471000000,
+    "actual": 628000000,
+    "difference": 157000000
    },
    {
     "stt": 5,
-    "department": "Kỹ thuật",
-    "planned": 709000000,
-    "actual": 666000000,
-    "difference": -43000000
+    "department": "Marketing",
+    "planned": 457000000,
+    "actual": 639000000,
+    "difference": 182000000
    }
   ]
  },
@@ -799,54 +803,40 @@
   "type": "data_table",
   "layout": 1,
   "fields": {
-   "organization": "Công ty TNHH Dịch vụ Hoa Sen Mẫu",
-   "period": "Tháng 04/2025",
-   "preparedBy": "Phạm Thu Hải",
-   "totalPlanned": 2960000000,
-   "totalActual": 2395000000
+   "organization": "Công ty Cổ phần Bình Minh Giả Định",
+   "period": "Tháng 05/2026",
+   "preparedBy": "Huỳnh Thu Tuấn",
+   "totalPlanned": 2730000000,
+   "totalActual": 2561000000
   },
   "rows": [
    {
     "stt": 1,
-    "department": "Nhân sự",
-    "planned": 687000000,
-    "actual": 685000000,
-    "difference": -2000000
+    "department": "Marketing",
+    "planned": 882000000,
+    "actual": 763000000,
+    "difference": -119000000
    },
    {
     "stt": 2,
-    "department": "Marketing",
-    "planned": 428000000,
-    "actual": 120000000,
-    "difference": -308000000
+    "department": "Hành chính",
+    "planned": 723000000,
+    "actual": 436000000,
+    "difference": -287000000
    },
    {
     "stt": 3,
-    "department": "Kế toán",
-    "planned": 619000000,
-    "actual": 749000000,
-    "difference": 130000000
+    "department": "Kinh doanh",
+    "planned": 394000000,
+    "actual": 551000000,
+    "difference": 157000000
    },
    {
     "stt": 4,
     "department": "Kỹ thuật",
-    "planned": 242000000,
-    "actual": 591000000,
-    "difference": 349000000
-   },
-   {
-    "stt": 5,
-    "department": "Kinh doanh",
-    "planned": 837000000,
-    "actual": 51000000,
-    "difference": -786000000
-   },
-   {
-    "stt": 6,
-    "department": "Hành chính",
-    "planned": 147000000,
-    "actual": 199000000,
-    "difference": 52000000
+    "planned": 731000000,
+    "actual": 811000000,
+    "difference": 80000000
    }
   ]
  },
@@ -854,54 +844,47 @@
   "type": "data_table",
   "layout": 0,
   "fields": {
-   "organization": "Công ty TNHH Dịch vụ Hoa Sen Mẫu",
-   "period": "Tháng 05/2025",
-   "preparedBy": "Huỳnh Khánh Nga",
-   "totalPlanned": 2927000000,
-   "totalActual": 2884000000
+   "organization": "Công ty TNHH Thương mại Sao Mẫu",
+   "period": "Tháng 07/2025",
+   "preparedBy": "Bùi Thị An",
+   "totalPlanned": 2631000000,
+   "totalActual": 2667000000
   },
   "rows": [
    {
     "stt": 1,
-    "department": "Kỹ thuật",
-    "planned": 479000000,
-    "actual": 85000000,
-    "difference": -394000000
+    "department": "Nhân sự",
+    "planned": 398000000,
+    "actual": 764000000,
+    "difference": 366000000
    },
    {
     "stt": 2,
-    "department": "Hành chính",
-    "planned": 239000000,
-    "actual": 603000000,
-    "difference": 364000000
+    "department": "Marketing",
+    "planned": 527000000,
+    "actual": 409000000,
+    "difference": -118000000
    },
    {
     "stt": 3,
-    "department": "Kinh doanh",
-    "planned": 801000000,
-    "actual": 565000000,
-    "difference": -236000000
+    "department": "Hành chính",
+    "planned": 663000000,
+    "actual": 361000000,
+    "difference": -302000000
    },
    {
     "stt": 4,
     "department": "Kế toán",
-    "planned": 286000000,
-    "actual": 522000000,
-    "difference": 236000000
+    "planned": 198000000,
+    "actual": 793000000,
+    "difference": 595000000
    },
    {
     "stt": 5,
-    "department": "Nhân sự",
-    "planned": 723000000,
-    "actual": 718000000,
-    "difference": -5000000
-   },
-   {
-    "stt": 6,
-    "department": "Marketing",
-    "planned": 399000000,
-    "actual": 391000000,
-    "difference": -8000000
+    "department": "Kinh doanh",
+    "planned": 845000000,
+    "actual": 340000000,
+    "difference": -505000000
    }
   ]
  },
@@ -909,54 +892,47 @@
   "type": "data_table",
   "layout": 1,
   "fields": {
-   "organization": "Công ty TNHH Xây dựng Trường Phát Mẫu",
-   "period": "Tháng 05/2025",
-   "preparedBy": "Phan Thị Yến",
-   "totalPlanned": 3211000000,
-   "totalActual": 2304000000
+   "organization": "Công ty TNHH Dịch vụ Hoa Sen Mẫu",
+   "period": "Tháng 10/2026",
+   "preparedBy": "Phạm Minh Châu",
+   "totalPlanned": 2248000000,
+   "totalActual": 3174000000
   },
   "rows": [
    {
     "stt": 1,
     "department": "Kỹ thuật",
-    "planned": 823000000,
-    "actual": 517000000,
-    "difference": -306000000
+    "planned": 428000000,
+    "actual": 391000000,
+    "difference": -37000000
    },
    {
     "stt": 2,
-    "department": "Kinh doanh",
-    "planned": 253000000,
-    "actual": 416000000,
-    "difference": 163000000
+    "department": "Hành chính",
+    "planned": 233000000,
+    "actual": 899000000,
+    "difference": 666000000
    },
    {
     "stt": 3,
-    "department": "Kế toán",
-    "planned": 330000000,
-    "actual": 564000000,
-    "difference": 234000000
+    "department": "Marketing",
+    "planned": 600000000,
+    "actual": 643000000,
+    "difference": 43000000
    },
    {
     "stt": 4,
-    "department": "Hành chính",
-    "planned": 799000000,
-    "actual": 449000000,
-    "difference": -350000000
+    "department": "Kế toán",
+    "planned": 571000000,
+    "actual": 384000000,
+    "difference": -187000000
    },
    {
     "stt": 5,
-    "department": "Nhân sự",
-    "planned": 361000000,
-    "actual": 263000000,
-    "difference": -98000000
-   },
-   {
-    "stt": 6,
-    "department": "Marketing",
-    "planned": 645000000,
-    "actual": 95000000,
-    "difference": -550000000
+    "department": "Kinh doanh",
+    "planned": 416000000,
+    "actual": 857000000,
+    "difference": 441000000
    }
   ]
  },
@@ -964,47 +940,54 @@
   "type": "data_table",
   "layout": 0,
   "fields": {
-   "organization": "Công ty TNHH Xây dựng Trường Phát Mẫu",
-   "period": "Tháng 11/2026",
-   "preparedBy": "Võ Hữu Long",
-   "totalPlanned": 2967000000,
-   "totalActual": 1748000000
+   "organization": "Công ty TNHH Dịch vụ Hoa Sen Mẫu",
+   "period": "Tháng 03/2025",
+   "preparedBy": "Ngô Văn Hà",
+   "totalPlanned": 3426000000,
+   "totalActual": 3146000000
   },
   "rows": [
    {
     "stt": 1,
-    "department": "Hành chính",
-    "planned": 726000000,
-    "actual": 387000000,
-    "difference": -339000000
+    "department": "Marketing",
+    "planned": 805000000,
+    "actual": 63000000,
+    "difference": -742000000
    },
    {
     "stt": 2,
-    "department": "Kế toán",
-    "planned": 418000000,
-    "actual": 225000000,
-    "difference": -193000000
+    "department": "Kinh doanh",
+    "planned": 178000000,
+    "actual": 716000000,
+    "difference": 538000000
    },
    {
     "stt": 3,
-    "department": "Nhân sự",
-    "planned": 129000000,
-    "actual": 615000000,
-    "difference": 486000000
+    "department": "Hành chính",
+    "planned": 749000000,
+    "actual": 610000000,
+    "difference": -139000000
    },
    {
     "stt": 4,
-    "department": "Kinh doanh",
-    "planned": 867000000,
-    "actual": 218000000,
-    "difference": -649000000
+    "department": "Kỹ thuật",
+    "planned": 370000000,
+    "actual": 595000000,
+    "difference": 225000000
    },
    {
     "stt": 5,
-    "department": "Kỹ thuật",
-    "planned": 827000000,
-    "actual": 303000000,
-    "difference": -524000000
+    "department": "Nhân sự",
+    "planned": 494000000,
+    "actual": 214000000,
+    "difference": -280000000
+   },
+   {
+    "stt": 6,
+    "department": "Kế toán",
+    "planned": 830000000,
+    "actual": 948000000,
+    "difference": 118000000
    }
   ]
  },
@@ -1012,47 +995,47 @@
   "type": "data_table",
   "layout": 1,
   "fields": {
-   "organization": "Công ty Cổ phần Thực phẩm Cánh Đồng Mẫu",
-   "period": "Tháng 04/2025",
-   "preparedBy": "Ngô Ngọc Linh",
-   "totalPlanned": 2735000000,
-   "totalActual": 3163000000
+   "organization": "Công ty TNHH Thiết bị Văn phòng Ánh Dương Mẫu",
+   "period": "Tháng 09/2026",
+   "preparedBy": "Đặng Thanh Giang",
+   "totalPlanned": 1354000000,
+   "totalActual": 2659000000
   },
   "rows": [
    {
     "stt": 1,
-    "department": "Kinh doanh",
-    "planned": 576000000,
-    "actual": 256000000,
-    "difference": -320000000
+    "department": "Kỹ thuật",
+    "planned": 481000000,
+    "actual": 697000000,
+    "difference": 216000000
    },
    {
     "stt": 2,
     "department": "Marketing",
-    "planned": 860000000,
-    "actual": 921000000,
-    "difference": 61000000
+    "planned": 541000000,
+    "actual": 188000000,
+    "difference": -353000000
    },
    {
     "stt": 3,
-    "department": "Kỹ thuật",
-    "planned": 327000000,
-    "actual": 834000000,
-    "difference": 507000000
+    "department": "Kế toán",
+    "planned": 57000000,
+    "actual": 226000000,
+    "difference": 169000000
    },
    {
     "stt": 4,
-    "department": "Nhân sự",
-    "planned": 783000000,
-    "actual": 540000000,
-    "difference": -243000000
+    "department": "Hành chính",
+    "planned": 88000000,
+    "actual": 888000000,
+    "difference": 800000000
    },
    {
     "stt": 5,
-    "department": "Kế toán",
-    "planned": 189000000,
-    "actual": 612000000,
-    "difference": 423000000
+    "department": "Kinh doanh",
+    "planned": 187000000,
+    "actual": 660000000,
+    "difference": 473000000
    }
   ]
  }

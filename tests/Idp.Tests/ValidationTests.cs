@@ -1,4 +1,5 @@
 using Idp.Core.Ai;
+using Idp.Core.Extraction;
 using Idp.Core.Model;
 using Idp.Core.Validation;
 using Xunit;
@@ -79,6 +80,18 @@ public class ValidationTests
         Assert.Equal("invoice|0350412056|1c26taa|00000001", DocumentValidator.DuplicateKey(Invoice, f));
         f[1].Value = null;
         Assert.Null(DocumentValidator.DuplicateKey(Invoice, f));
+    }
+
+    [Fact]
+    public void Row_numbers_are_completed_only_when_most_of_them_agree()
+    {
+        List<RowValue> Rows(params string?[] n) => n.Select(x => { var r = new RowValue(); r.Cells["stt"] = V("stt", x); return r; }).ToList();
+        var good = Rows("1", null, "3", "9");
+        DocumentExtractor.RepairRowNumbers(Invoice, good);
+        Assert.Equal(new[] { "1", "2", "3", "4" }, good.Select(r => r.Get("stt")));
+        var bad = Rows("7", null, "2", null);
+        DocumentExtractor.RepairRowNumbers(Invoice, bad);
+        Assert.Null(bad[1].Get("stt"));
     }
 
     [Fact]

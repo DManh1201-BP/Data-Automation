@@ -24,6 +24,13 @@ public class TextTests
     [InlineData("31/02/2026", null)]
     public void Reads_dates(string raw, string? expected) => Assert.Equal(expected, ValueParser.Parse(raw, "date"));
 
+    [Theory]
+    [InlineData("1250.125", "number", "1250.125")]
+    [InlineData("0.125", "number", "0.125")]
+    [InlineData("abc", "money", "abc")]
+    [InlineData("05/02/2026", "date", "2026-02-05")]
+    public void User_input_is_not_reinterpreted(string raw, string type, string expected) => Assert.Equal(expected, ValueParser.ParseInput(raw, type));
+
     [Fact]
     public void Labels_match_without_accents()
     {

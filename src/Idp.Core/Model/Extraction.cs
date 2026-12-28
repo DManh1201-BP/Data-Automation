@@ -11,7 +11,7 @@ public sealed class FieldValue
     public string Name { get; set; } = "";
     public string? Value { get; set; }
     public double Confidence { get; set; }
-    /// <summary>text (PDF text layer), ocr, reread (confirmed by arithmetic), ai, user</summary>
+    /// <summary>text (PDF text layer), ocr, reread (confirmed by arithmetic), sequence (row numbers), ai, user</summary>
     public string Source { get; set; } = "ocr";
     public SourceBox? Box { get; set; }
 }
