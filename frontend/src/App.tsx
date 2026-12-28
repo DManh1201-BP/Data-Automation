@@ -3,6 +3,7 @@ import { api, type Profile, type SystemInfo } from './api'
 import { Documents } from './Documents'
 import { ExportPage } from './ExportPage'
 import { History } from './History'
+import { Registers } from './Registers'
 import { Review } from './Review'
 
 function useRoute() {
@@ -17,8 +18,9 @@ function useRoute() {
 
 const tabs = [
   { path: '', name: 'Tài liệu' },
-  { path: 'export', name: 'Xuất Excel' },
-  { path: 'history', name: 'Lịch sử xuất' },
+  { path: 'registers', name: 'Sổ theo dõi' },
+  { path: 'export', name: 'Xuất bản sao' },
+  { path: 'history', name: 'Lịch sử ghi' },
 ]
 
 export function App() {
@@ -54,6 +56,7 @@ export function App() {
         {error && <p className="banner" role="alert">{error}</p>}
         {profiles && (page === 'doc' && id ? <Review key={id} id={id} profiles={profiles} />
           : page === 'export' ? <ExportPage profiles={profiles} />
+          : page === 'registers' ? <Registers profiles={profiles} />
           : page === 'history' ? <History profiles={profiles} />
           : <Documents profiles={profiles} />)}
       </main>

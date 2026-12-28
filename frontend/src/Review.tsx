@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { api, type Box, type DocDetail, type FieldDef, type Issue, type Profile, type Value } from './api'
+import { api, type Box, type DocDetail, type FieldDef, type Issue, type Profile, type Register, type Value } from './api'
 import { isNumeric, read, show, sourceName, statusName, when } from './format'
 
 type Texts = Record<string, string>
@@ -15,6 +15,7 @@ export function Review({ id, profiles }: { id: string; profiles: Profile[] }) {
   const [active, setActive] = useState<string | null>(null)
   const [page, setPage] = useState(1)
   const [zoom, setZoom] = useState(1)
+  const [registers, setRegisters] = useState<Register[]>([])
   const mark = useRef<HTMLDivElement>(null)
 
   const profile = profiles.find((p) => p.id === doc?.typeId)
@@ -31,6 +32,7 @@ export function Review({ id, profiles }: { id: string; profiles: Profile[] }) {
 
   const load = useCallback(() => api.document(id).then(accept).catch((e: Error) => setMessage(e.message)), [id, accept])
   useEffect(() => { void load() }, [load])
+  useEffect(() => { api.registers().then(setRegisters).catch(() => setRegisters([])) }, [])
 
   const waiting = doc?.status === 'queued' || doc?.status === 'processing'
   useEffect(() => {
@@ -65,6 +67,7 @@ export function Review({ id, profiles }: { id: string; profiles: Profile[] }) {
   useEffect(() => { mark.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' }) }, [box, page])
 
   if (!doc) return <p className="empty">{message || 'Đang mở tài liệu…'}</p>
+  const mine = registers.filter((r) => r.typeId === doc.typeId)
   const editable = (doc.status === 'review' || doc.status === 'approved') && !busy
 
   const run = async (work: () => Promise<void>) => {
@@ -82,6 +85,11 @@ export function Review({ id, profiles }: { id: string; profiles: Profile[] }) {
   const approve = () => run(async () => {
     if (dirty) accept(await submit())
     accept(await api.approve(id))
+  })
+  const write = (r: Register) => run(async () => {
+    const done = await api.writeRegister(r.id, [id])
+    await load()
+    setMessage(`Đã ghi vào ${r.name}, dòng ${done.report.firstRow}${done.report.lastRow > done.report.firstRow ? ` đến ${done.report.lastRow}` : ''}.`)
   })
   const reprocess = (type?: string) => {
     if (dirty && !window.confirm('Các chỉnh sửa chưa lưu sẽ mất. Vẫn đọc lại tài liệu?')) return
@@ -202,7 +210,9 @@ export function Review({ id, profiles }: { id: string; profiles: Profile[] }) {
               {message && <span role="status">{message}</span>}
               {(doc.status === 'review' || doc.status === 'approved') && <button onClick={save} disabled={!dirty || busy}>Lưu</button>}
               {doc.status === 'review' && <button className="primary" onClick={approve} disabled={busy || (!dirty && doc.errorCount > 0)} title={doc.errorCount > 0 ? 'Cần sửa hết lỗi trước khi duyệt' : undefined}>Duyệt</button>}
-              {doc.status === 'approved' && <a className="primary" href="#/export">Xuất Excel</a>}
+              {doc.status === 'approved' && !dirty && (mine.length > 0
+                ? mine.map((r) => <button key={r.id} className="primary" disabled={busy} title={r.filePath} onClick={() => write(r)}>Ghi vào {r.name}</button>)
+                : <a className="primary" href="#/registers">Chọn sổ để ghi</a>)}
             </div>
           </>
         )}
@@ -212,5 +222,5 @@ export function Review({ id, profiles }: { id: string; profiles: Profile[] }) {
 }
 
 const actionName: Record<string, string> = {
-  upload: 'Tải lên', extract: 'Trích xuất', edit: 'Chỉnh sửa', approve: 'Duyệt', export: 'Xuất Excel', reprocess: 'Đọc lại', failed: 'Lỗi', ai: 'AI',
+  upload: 'Tải lên', extract: 'Trích xuất', edit: 'Chỉnh sửa', approve: 'Duyệt', export: 'Ghi vào Excel', reprocess: 'Đọc lại', failed: 'Lỗi', ai: 'AI',
 }

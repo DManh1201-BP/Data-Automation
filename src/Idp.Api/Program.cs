@@ -39,10 +39,11 @@ builder.Services.AddSingleton<ProcessingQueue>();
 builder.Services.AddHttpClient<AiExtractor>(c => c.Timeout = TimeSpan.FromSeconds(60));
 builder.Services.AddScoped<DocumentService>();
 builder.Services.AddScoped<ExportService>();
+builder.Services.AddScoped<RegisterService>();
 builder.Services.AddHostedService<ProcessingWorker>();
 
 var app = builder.Build();
-using (var scope = app.Services.CreateScope()) scope.ServiceProvider.GetRequiredService<AppDb>().Database.EnsureCreated();
+using (var scope = app.Services.CreateScope()) scope.ServiceProvider.GetRequiredService<AppDb>().Prepare();
 
 app.UseExceptionHandler(handler => handler.Run(async context =>
 {

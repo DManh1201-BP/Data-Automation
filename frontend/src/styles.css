@@ -110,6 +110,14 @@ details summary { cursor: pointer; color: var(--ink); }
 .picks label { display: block; padding: .3rem 0; overflow-wrap: anywhere; }
 .picks .quiet { font-size: .88rem; }
 .picks input { min-height: 0; accent-color: var(--ink); }
+.banner.good { background: #e6f2ec; border-color: var(--ok); color: #154a37; }
+.panel { background: var(--paper); border: 1px solid var(--rule); padding: 1.1rem 1.25rem; display: grid; gap: .8rem; }
+.panel > * { min-width: 0; margin: 0; }
+.linkform { display: flex; flex-wrap: wrap; gap: .7rem; align-items: end; }
+.linkform label { display: grid; gap: .2rem; }
+.linkform .grow { flex: 1 1 22rem; }
+.ledger td button { white-space: nowrap; }
+.path { overflow-wrap: anywhere; min-width: 14rem; }
 .tiny { width: 4.5rem; min-height: 32px; padding: .1rem .4rem; }
 .map th { background: #f3f7fa; } .map select { min-width: 9rem; width: 100%; padding: .2rem .3rem; min-height: 32px; font-size: .92rem; }
 .formula { color: var(--ok); font-weight: 400; }
