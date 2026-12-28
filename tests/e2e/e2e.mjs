@@ -114,7 +114,7 @@ assert.equal(after.lastDataRow, 7)
 assert.deepEqual(after.preview.slice(3).map((r) => r[0]), ['1', '2', '3', '4'])
 step('two leave requests added to the same register, a second copy refused')
 await page.goto(base + '/#/registers')
-await page.locator('.ledger').waitFor()
+await page.getByText('Bỏ qua 1 bản trùng').waitFor()
 await shot('10-registers')
 
 const cases = [

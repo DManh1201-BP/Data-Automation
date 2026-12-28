@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { api, type DocSummary, type Profile, type Register, type SheetInfo } from './api'
 import { when } from './format'
-import { fieldOptions, Mapping, proposeMapping, type Mode } from './Mapping'
+import { fieldOptions, firstCopies, Mapping, proposeMapping, type Mode } from './Mapping'
 
 export function Registers({ profiles }: { profiles: Profile[] }) {
   const [registers, setRegisters] = useState<Register[] | null>(null)
-  const [ready, setReady] = useState<DocSummary[]>([])
+  const [docs, setDocs] = useState<DocSummary[]>([])
   const [adding, setAdding] = useState(false)
   const [message, setMessage] = useState<{ text: string; bad?: boolean } | null>(null)
   const [busy, setBusy] = useState('')
@@ -14,7 +14,7 @@ export function Registers({ profiles }: { profiles: Profile[] }) {
     try {
       const [r, d] = await Promise.all([api.registers(), api.documents()])
       setRegisters(r)
-      setReady(d.filter((x) => x.status === 'approved'))
+      setDocs(d)
     } catch (e) { setMessage({ text: (e as Error).message, bad: true }) }
   }, [])
   useEffect(() => { void load() }, [load])
@@ -34,6 +34,9 @@ export function Registers({ profiles }: { profiles: Profile[] }) {
     void load()
   }
 
+  const ready = docs.filter((d) => d.status === 'approved')
+  const fresh = firstCopies(ready, docs.filter((d) => d.status === 'exported'))
+
   if (!registers) return message ? <p className="banner" role="alert">{message.text}</p> : null
   return (
     <div className="export">
@@ -48,14 +51,15 @@ export function Registers({ profiles }: { profiles: Profile[] }) {
             <thead><tr><th>Sổ</th><th>Loại tài liệu</th><th>File trên máy</th><th>Ghi lần cuối</th><th>Đang chờ ghi</th><th><span className="sr">Thao tác</span></th></tr></thead>
             <tbody>
               {registers.map((r) => {
-                const waiting = ready.filter((d) => d.typeId === r.typeId)
+                const all = ready.filter((d) => d.typeId === r.typeId)
+                const waiting = all.filter((d) => fresh.has(d.id))
                 return (
                   <tr key={r.id}>
                     <td className="name">{r.name}</td>
                     <td>{profiles.find((p) => p.id === r.typeId)?.name}</td>
                     <td className="path">{r.filePath}{!r.exists && <><br /><span className="bad">Không tìm thấy file</span></>}</td>
                     <td className="quiet">{r.lastWrittenAt ? when(r.lastWrittenAt) : 'Chưa ghi'}</td>
-                    <td>{waiting.length > 0 ? <button className="primary" disabled={!!busy || !r.exists} onClick={() => void write(r, waiting)}>{busy === r.id ? 'Đang ghi…' : `Ghi ${waiting.length} tài liệu`}</button> : 'Không có'}</td>
+                    <td>{waiting.length > 0 ? <button className="primary" disabled={!!busy || !r.exists} onClick={() => void write(r, waiting)}>{busy === r.id ? 'Đang ghi…' : `Ghi ${waiting.length} tài liệu`}</button> : 'Không có'}{all.length > waiting.length && <div className="quiet">Bỏ qua {all.length - waiting.length} bản trùng</div>}</td>
                     <td><button className="link" onClick={() => void remove(r)}>Bỏ liên kết</button></td>
                   </tr>
                 )

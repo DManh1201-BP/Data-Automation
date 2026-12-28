@@ -1,4 +1,4 @@
-import type { FieldDef, Profile, SheetInfo } from './api'
+import type { DocSummary, FieldDef, Profile, SheetInfo } from './api'
 import { show } from './format'
 
 export type Mode = 'documents' | 'rows'
@@ -18,6 +18,12 @@ export function proposeMapping(info: SheetInfo, options: FieldDef[]): Record<num
     else if (c.suggested && options.some((o) => o.name === c.suggested)) mapping[c.number] = c.suggested
   }
   return mapping
+}
+
+/** Two scans of one paper must not be counted twice: keeps the first copy, and none if the paper was written before. */
+export function firstCopies(docs: DocSummary[], written: DocSummary[] = []) {
+  const seen = new Set(written.map((d) => d.duplicateKey))
+  return new Set(docs.filter((d) => !d.duplicateKey || (!seen.has(d.duplicateKey) && seen.add(d.duplicateKey))).map((d) => d.id))
 }
 
 type Props = {

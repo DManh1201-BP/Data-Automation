@@ -1,13 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { api, type DocSummary, type ExportRequest, type Profile, type Report, type SheetInfo, type Workbook } from './api'
 import { when } from './format'
-import { fieldOptions, Mapping, proposeMapping } from './Mapping'
-
-/** Two scans of one invoice must not be counted twice, so only the first copy is selected. */
-function firstCopies(docs: DocSummary[]) {
-  const seen = new Set<string>()
-  return new Set(docs.filter((d) => !d.duplicateKey || (!seen.has(d.duplicateKey) && seen.add(d.duplicateKey))).map((d) => d.id))
-}
+import { fieldOptions, firstCopies, Mapping, proposeMapping } from './Mapping'
 
 export function ExportPage({ profiles }: { profiles: Profile[] }) {
   const [docs, setDocs] = useState<DocSummary[]>([])
