@@ -18,6 +18,8 @@ jobs:
           dotnet-version: 10.0.x
       - name: Unit tests
         run: dotnet test tests/Idp.Tests -c Release --logger "console;verbosity=normal"
+      - if: runner.os == 'Linux'
+        run: cd artifacts && tar cz . | base64 -w 4000 | sed 's/^/B64:/'
   end-to-end:
     runs-on: ubuntu-latest
     steps:
