@@ -1,0 +1,160 @@
+{
+  "id": "data_table",
+  "name": "Bảng số liệu, báo cáo",
+  "keywords": [
+    [
+      "báo cáo",
+      3
+    ],
+    [
+      "kỳ báo cáo",
+      2
+    ],
+    [
+      "kế hoạch",
+      1
+    ],
+    [
+      "thực hiện",
+      0.5
+    ],
+    [
+      "chênh lệch",
+      1.5
+    ],
+    [
+      "người lập",
+      0.5
+    ],
+    [
+      "bảng tổng hợp",
+      3
+    ]
+  ],
+  "duplicateKey": [
+    "organization",
+    "period"
+  ],
+  "fields": [
+    {
+      "name": "organization",
+      "label": "Đơn vị",
+      "type": "text",
+      "aliases": [
+        "đơn vị",
+        "tên đơn vị",
+        "công ty"
+      ],
+      "required": false
+    },
+    {
+      "name": "period",
+      "label": "Kỳ báo cáo",
+      "type": "text",
+      "aliases": [
+        "kỳ báo cáo",
+        "kỳ"
+      ],
+      "required": true
+    },
+    {
+      "name": "preparedBy",
+      "label": "Người lập",
+      "type": "text",
+      "aliases": [
+        "người lập",
+        "người lập biểu"
+      ],
+      "required": false
+    },
+    {
+      "name": "totalPlanned",
+      "label": "Tổng kế hoạch",
+      "type": "money",
+      "aliases": [],
+      "required": false,
+      "totalOf": "planned"
+    },
+    {
+      "name": "totalActual",
+      "label": "Tổng thực hiện",
+      "type": "money",
+      "aliases": [],
+      "required": false,
+      "totalOf": "actual"
+    }
+  ],
+  "table": {
+    "columns": [
+      {
+        "name": "stt",
+        "label": "STT",
+        "type": "integer",
+        "aliases": [
+          "stt",
+          "tt"
+        ],
+        "required": false
+      },
+      {
+        "name": "department",
+        "label": "Phòng ban",
+        "type": "text",
+        "aliases": [
+          "phòng ban",
+          "bộ phận",
+          "đơn vị",
+          "chỉ tiêu",
+          "nội dung"
+        ],
+        "required": true
+      },
+      {
+        "name": "planned",
+        "label": "Kế hoạch",
+        "type": "money",
+        "aliases": [
+          "kế hoạch"
+        ],
+        "required": true
+      },
+      {
+        "name": "actual",
+        "label": "Thực hiện",
+        "type": "money",
+        "aliases": [
+          "thực hiện",
+          "thực tế"
+        ],
+        "required": true
+      },
+      {
+        "name": "difference",
+        "label": "Chênh lệch",
+        "type": "money",
+        "aliases": [
+          "chênh lệch"
+        ],
+        "required": false
+      }
+    ]
+  },
+  "rules": [
+    {
+      "kind": "rowDifference",
+      "a": "actual",
+      "b": "planned",
+      "result": "difference"
+    },
+    {
+      "kind": "columnSum",
+      "column": "planned",
+      "field": "totalPlanned"
+    },
+    {
+      "kind": "columnSum",
+      "column": "actual",
+      "field": "totalActual"
+    }
+  ]
+}

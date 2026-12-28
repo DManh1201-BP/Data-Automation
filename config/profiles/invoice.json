@@ -1,0 +1,266 @@
+{
+  "id": "invoice",
+  "name": "Hóa đơn",
+  "keywords": [
+    [
+      "hóa đơn",
+      3
+    ],
+    [
+      "giá trị gia tăng",
+      2
+    ],
+    [
+      "mã số thuế",
+      1.5
+    ],
+    [
+      "mst",
+      1
+    ],
+    [
+      "thuế suất",
+      1.5
+    ],
+    [
+      "tiền thuế",
+      1.5
+    ],
+    [
+      "người bán",
+      1
+    ],
+    [
+      "người mua",
+      1
+    ],
+    [
+      "ký hiệu",
+      1
+    ]
+  ],
+  "duplicateKey": [
+    "sellerTaxCode",
+    "invoiceSeries",
+    "invoiceNumber"
+  ],
+  "fields": [
+    {
+      "name": "invoiceNumber",
+      "label": "Số hóa đơn",
+      "type": "code",
+      "aliases": [
+        "số hóa đơn",
+        "số hđ",
+        "invoice no",
+        "số"
+      ],
+      "required": true
+    },
+    {
+      "name": "invoiceSeries",
+      "label": "Ký hiệu",
+      "type": "code",
+      "aliases": [
+        "ký hiệu hóa đơn",
+        "ký hiệu",
+        "mẫu số ký hiệu"
+      ],
+      "required": false
+    },
+    {
+      "name": "issueDate",
+      "label": "Ngày lập",
+      "type": "date",
+      "aliases": [
+        "ngày lập",
+        "ngày hóa đơn",
+        "ngày"
+      ],
+      "required": true,
+      "freeDate": true
+    },
+    {
+      "name": "sellerName",
+      "label": "Đơn vị bán",
+      "type": "text",
+      "aliases": [
+        "đơn vị bán hàng",
+        "tên người bán",
+        "người bán",
+        "đơn vị bán"
+      ],
+      "required": true
+    },
+    {
+      "name": "sellerTaxCode",
+      "label": "MST bên bán",
+      "type": "taxCode",
+      "aliases": [
+        "mã số thuế",
+        "mst"
+      ],
+      "required": true,
+      "after": "sellerName",
+      "before": "buyerName"
+    },
+    {
+      "name": "buyerName",
+      "label": "Đơn vị mua",
+      "type": "text",
+      "aliases": [
+        "tên đơn vị",
+        "tên người mua",
+        "đơn vị mua hàng",
+        "đơn vị mua"
+      ],
+      "required": true
+    },
+    {
+      "name": "buyerTaxCode",
+      "label": "MST bên mua",
+      "type": "taxCode",
+      "aliases": [
+        "mã số thuế",
+        "mst"
+      ],
+      "required": false,
+      "after": "buyerName"
+    },
+    {
+      "name": "subtotal",
+      "label": "Tiền trước thuế",
+      "type": "money",
+      "aliases": [
+        "cộng tiền hàng",
+        "tổng tiền chưa thuế",
+        "thành tiền chưa thuế",
+        "tiền hàng"
+      ],
+      "required": true
+    },
+    {
+      "name": "vatRate",
+      "label": "Thuế suất (%)",
+      "type": "percent",
+      "aliases": [
+        "thuế suất gtgt",
+        "thuế suất"
+      ],
+      "required": false
+    },
+    {
+      "name": "vatAmount",
+      "label": "Tiền thuế",
+      "type": "money",
+      "aliases": [
+        "tiền thuế gtgt",
+        "tiền thuế"
+      ],
+      "required": false
+    },
+    {
+      "name": "totalAmount",
+      "label": "Tổng thanh toán",
+      "type": "money",
+      "aliases": [
+        "tổng cộng tiền thanh toán",
+        "tổng thanh toán",
+        "tổng tiền thanh toán",
+        "tổng cộng"
+      ],
+      "required": true
+    }
+  ],
+  "table": {
+    "columns": [
+      {
+        "name": "stt",
+        "label": "STT",
+        "type": "integer",
+        "aliases": [
+          "stt",
+          "tt",
+          "số thứ tự"
+        ],
+        "required": false
+      },
+      {
+        "name": "itemName",
+        "label": "Tên hàng",
+        "type": "text",
+        "aliases": [
+          "tên hàng hóa dịch vụ",
+          "tên hàng hóa",
+          "tên sản phẩm",
+          "tên hàng",
+          "diễn giải"
+        ],
+        "required": true
+      },
+      {
+        "name": "unit",
+        "label": "ĐVT",
+        "type": "text",
+        "aliases": [
+          "đơn vị tính",
+          "đvt"
+        ],
+        "required": false
+      },
+      {
+        "name": "quantity",
+        "label": "Số lượng",
+        "type": "number",
+        "aliases": [
+          "số lượng",
+          "sl"
+        ],
+        "required": true
+      },
+      {
+        "name": "unitPrice",
+        "label": "Đơn giá",
+        "type": "money",
+        "aliases": [
+          "đơn giá"
+        ],
+        "required": true
+      },
+      {
+        "name": "amount",
+        "label": "Thành tiền",
+        "type": "money",
+        "aliases": [
+          "thành tiền"
+        ],
+        "required": true
+      }
+    ]
+  },
+  "rules": [
+    {
+      "kind": "rowProduct",
+      "a": "quantity",
+      "b": "unitPrice",
+      "result": "amount"
+    },
+    {
+      "kind": "columnSum",
+      "column": "amount",
+      "field": "subtotal"
+    },
+    {
+      "kind": "fieldSum",
+      "a": "subtotal",
+      "b": "vatAmount",
+      "result": "totalAmount"
+    },
+    {
+      "kind": "percentOf",
+      "a": "subtotal",
+      "percent": "vatRate",
+      "result": "vatAmount"
+    }
+  ]
+}
