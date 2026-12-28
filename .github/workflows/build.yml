@@ -43,6 +43,27 @@ jobs:
         with:
           name: e2e
           path: artifacts
+  windows-setup:
+    # Runs the same scripts a user runs, on a clean Windows machine.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: scripts/setup.ps1
+        shell: powershell
+        run: ./scripts/setup.ps1
+      - name: Accuracy on Windows
+        run: dotnet run --project tests/Idp.Bench -c Release
+      - name: scripts/run.ps1
+        shell: powershell
+        run: |
+          Start-Process powershell -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','scripts/run.ps1'
+          for ($i = 0; $i -lt 90; $i++) { try { $r = Invoke-RestMethod http://localhost:5080/api/system; break } catch { Start-Sleep 2 } }
+          $r | ConvertTo-Json
+          if (-not ($r.tesseract -and $r.poppler -and $r.language)) { throw 'Application is not ready' }
+          if ((Invoke-WebRequest http://localhost:5080/ -UseBasicParsing).Content -notmatch 'root') { throw 'Interface is missing' }
   accuracy:
     runs-on: ubuntu-latest
     steps:
