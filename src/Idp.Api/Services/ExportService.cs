@@ -38,6 +38,8 @@ public sealed class ExportService
     public async Task<SheetInfo> InspectAsync(Guid id, string sheet, string typeId, int? headerRow, CancellationToken ct)
     {
         var fields = FieldsOf(Profile(typeId)).Values.ToList();
+        // Any register can have a numbering column, even when the document type has no table.
+        if (fields.All(f => f.Name != "stt")) fields.Add(new FieldDef { Name = "stt", Label = "STT", Type = "integer", Aliases = { "stt", "tt", "số thứ tự" } });
         var package = Open(await BytesAsync(id, ct));
         return Guard(() => new SheetInspector(package).Inspect(sheet, fields, headerRow));
     }
@@ -53,6 +55,9 @@ public sealed class ExportService
         if (documents.Count == 0 || documents.Count != ids.Distinct().Count()) throw new UserException("Có tài liệu không còn tồn tại, hãy tải lại trang.");
         if (documents.Any(d => d.TypeId != typeId)) throw new UserException("Các tài liệu phải cùng một loại.");
         if (documents.FirstOrDefault(d => d.Status is not (DocumentStatus.Approved or DocumentStatus.Exported)) is { } open) throw new UserException($"\"{open.FileName}\" chưa được duyệt.", 409);
+
+        var twins = documents.Where(d => d.DuplicateKey is not null).GroupBy(d => d.DuplicateKey).FirstOrDefault(g => g.Count() > 1)?.Take(2).ToList();
+        if (twins is not null) throw new UserException($"\"{twins[0].FileName}\" và \"{twins[1].FileName}\" là cùng một chứng từ. Hãy chỉ chọn một bản.", 409);
 
         var records = new List<Dictionary<string, string?>>();
         foreach (var d in documents)

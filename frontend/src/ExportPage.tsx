@@ -2,6 +2,12 @@ import { useEffect, useMemo, useState } from 'react'
 import { api, type DocSummary, type ExportRequest, type Profile, type Report, type SheetInfo, type Workbook } from './api'
 import { show, when } from './format'
 
+/** Two scans of one invoice must not be counted twice, so only the first copy is selected. */
+function firstCopies(docs: DocSummary[]) {
+  const seen = new Set<string>()
+  return new Set(docs.filter((d) => !d.duplicateKey || (!seen.has(d.duplicateKey) && seen.add(d.duplicateKey))).map((d) => d.id))
+}
+
 export function ExportPage({ profiles }: { profiles: Profile[] }) {
   const [docs, setDocs] = useState<DocSummary[]>([])
   const [workbooks, setWorkbooks] = useState<Workbook[]>([])
@@ -27,7 +33,7 @@ export function ExportPage({ profiles }: { profiles: Profile[] }) {
       setDocs(ready)
       setWorkbooks(w)
       const first = ready[0]?.typeId
-      if (first) { setTypeId(first); setChosen(new Set(ready.filter((x) => x.typeId === first).map((x) => x.id))) }
+      if (first) { setTypeId(first); setChosen(firstCopies(ready.filter((x) => x.typeId === first))) }
     }).catch(fail)
   }, [])
 
@@ -88,6 +94,7 @@ export function ExportPage({ profiles }: { profiles: Profile[] }) {
   if (docs.length === 0 && !error) return <div className="empty"><p>Chưa có tài liệu nào được duyệt để xuất. Hãy kiểm tra và duyệt tài liệu trước.</p><a className="primary" href="#/">Mở danh sách tài liệu</a></div>
 
   const sameType = docs.filter((d) => d.typeId === typeId)
+  const copies = firstCopies(sameType)
   const typeOf = (name: string) => options.find((o) => o.name === name)?.type ?? 'text'
 
   return (
@@ -98,7 +105,7 @@ export function ExportPage({ profiles }: { profiles: Profile[] }) {
       <section>
         <h2>1. Chọn tài liệu đã duyệt</h2>
         <div className="bar">
-          <select value={typeId} aria-label="Loại tài liệu" onChange={(e) => { setTypeId(e.target.value); setMode('documents'); setChosen(new Set(docs.filter((d) => d.typeId === e.target.value).map((d) => d.id))) }}>
+          <select value={typeId} aria-label="Loại tài liệu" onChange={(e) => { setTypeId(e.target.value); setMode('documents'); setChosen(firstCopies(docs.filter((d) => d.typeId === e.target.value))) }}>
             {profiles.filter((p) => docs.some((d) => d.typeId === p.id)).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
           {profile?.columns && (
@@ -110,7 +117,7 @@ export function ExportPage({ profiles }: { profiles: Profile[] }) {
         </div>
         <ul className="picks">
           {sameType.map((d) => (
-            <li key={d.id}><label><input type="checkbox" checked={chosen.has(d.id)} onChange={() => setChosen((c) => { const n = new Set(c); if (!n.delete(d.id)) n.add(d.id); return n })} /> {d.fileName}</label></li>
+            <li key={d.id}><label><input type="checkbox" checked={chosen.has(d.id)} onChange={() => setChosen((c) => { const n = new Set(c); if (!n.delete(d.id)) n.add(d.id); return n })} /> {d.fileName}{!copies.has(d.id) && <span className="quiet"> (trùng với tài liệu khác)</span>}</label></li>
           ))}
         </ul>
       </section>

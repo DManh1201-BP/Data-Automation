@@ -34,6 +34,7 @@ public sealed class DocumentExtractor
             if (table is not null) await ReadRowsAsync(pages[i], table, profile, result, totals, ct);
             free.AddRange(table is null ? pageLines[i] : pageLines[i].Where(l => l.CenterY < table.Top || l.CenterY > table.Bottom));
         }
+        RepairRowNumbers(profile, result.Rows);
         ReadFields(profile, free, pages, totals, result);
         return result;
     }
@@ -104,6 +105,23 @@ public sealed class DocumentExtractor
                 }
                 break;
             }
+        }
+    }
+
+    /// <summary>Single digits are the hardest thing for OCR. If most row numbers follow 1, 2, 3..., the rest are filled in.</summary>
+    public static void RepairRowNumbers(DocProfile profile, List<RowValue> rows)
+    {
+        var column = profile.Table?.Columns.FirstOrDefault(c => c.Type == "integer")?.Name;
+        if (column is null || rows.Count < 2) return;
+        var offsets = rows.Select((r, i) => ValueParser.ToDecimal(r.Get(column)) - i).ToList();
+        var common = offsets.Where(o => o is not null).GroupBy(o => o!.Value).OrderByDescending(g => g.Count()).FirstOrDefault();
+        if (common is null || common.Count() * 2 < rows.Count) return;
+        for (var i = 0; i < rows.Count; i++)
+        {
+            if (offsets[i] == common.Key || !rows[i].Cells.TryGetValue(column, out var cell)) continue;
+            cell.Value = ValueParser.Format(common.Key + i);
+            cell.Source = "sequence";
+            cell.Confidence = 0.9;
         }
     }
 

@@ -32,7 +32,7 @@ export const statusName: Record<Status, string> = {
 }
 
 export const sourceName: Record<string, string> = {
-  text: 'Đọc trực tiếp từ PDF', ocr: 'Nhận dạng từ ảnh', reread: 'Đọc lại và khớp phép tính', ai: 'AI đề xuất', user: 'Người dùng nhập',
+  text: 'Đọc trực tiếp từ PDF', ocr: 'Nhận dạng từ ảnh', sequence: 'Suy ra từ thứ tự dòng', reread: 'Đọc lại và khớp phép tính', ai: 'AI đề xuất', user: 'Người dùng nhập',
 }
 
 export const when = (iso: string) => new Date(iso).toLocaleString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })

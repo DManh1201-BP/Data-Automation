@@ -30,6 +30,7 @@ assert.equal(docs.length, samples.length)
 assert.deepEqual(docs.filter((d) => d.status !== 'review'), [])
 for (const d of docs) assert.ok(d.fileName.startsWith(d.typeId), `${d.fileName} was classified as ${d.typeId}`)
 step(`${docs.length} documents processed and classified`)
+assert.ok((await page.locator('.ledger tbody tr').first().boundingBox()).height < 80, 'list rows are too tall')
 await shot('01-documents')
 
 await page.setInputFiles('input[type=file]', samples[0])
@@ -70,7 +71,8 @@ const cases = [
   ['admin_form', 'theo-doi-nghi-phep.xlsx', false], ['data_table', 'chi-phi-phong-ban.xlsx', true],
 ]
 for (const [type, file, perRow] of cases) {
-  const mine = approved.filter((d) => d.typeId === type)
+  const keys = new Set()
+  const mine = approved.filter((d) => d.typeId === type && !keys.has(d.duplicateKey) && keys.add(d.duplicateKey))
   assert.ok(mine.length > 0, 'no approved ' + type)
   await page.goto(base + '/#/')
   await page.goto(base + '/#/export')
@@ -79,6 +81,7 @@ for (const [type, file, perRow] of cases) {
   await page.setInputFiles('.file input', join(root, 'samples/templates', file))
   const write = page.getByRole('button', { name: /^Ghi \d+ dòng/ })
   await write.waitFor()
+  assert.equal(await page.locator('.picks input:checked').count(), mine.length)
   await page.waitForFunction(() => [...document.querySelectorAll('button')].some((b) => /^Ghi [1-9]/.test(b.textContent) && !b.disabled))
   await write.scrollIntoViewIfNeeded()
   await shot('04-export-' + type)
@@ -99,6 +102,12 @@ await page.goto(base + '/#/doc/' + docs[0].id)
 await page.locator('.fields').waitFor()
 await shot('07-mobile')
 assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'page scrolls sideways on a phone')
+
+const two = docs.filter((d) => d.fileName.startsWith('invoice_01'))
+const books = await get('/workbooks')
+const twice = await fetch(base + '/api/exports', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ workbookId: books[0].id, sheet: 'x', headerRow: 1, typeId: 'invoice', mode: 'documents', mapping: { 1: '#' }, documentIds: two.map((d) => d.id) }) })
+assert.equal(twice.status, 409)
+step('two scans of the same invoice cannot be exported together')
 
 const foreign = await fetch(base + '/api/documents/' + docs[0].id, { method: 'DELETE', headers: { Origin: 'https://example.com' } })
 assert.equal(foreign.status, 403)

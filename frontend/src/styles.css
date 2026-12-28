@@ -64,7 +64,7 @@ main { padding: 1.25rem 1.5rem 3rem; }
 .status.review { color: #7d5a00; }
 .status.queued, .status.processing { color: var(--quiet); }
 
-.review { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin: -1.25rem -1.5rem -3rem; height: calc(100vh - 53px); }
+.workspace { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin: -1.25rem -1.5rem -3rem; height: calc(100vh - 53px); }
 .paper { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--rule); }
 .tools { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; padding: .5rem 1rem; background: var(--paper); border-bottom: 1px solid var(--rule); }
 .tools strong { flex: 1; min-width: 6rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
@@ -104,10 +104,11 @@ details summary { cursor: pointer; color: var(--ink); }
 .actions { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin-top: 1rem; }
 .data .actions { position: sticky; bottom: 0; margin: auto -1.25rem 0; padding: .7rem 1.25rem; background: var(--paper); border-top: 1px solid var(--rule); justify-content: flex-end; }
 
-.export { max-width: 78rem; display: grid; gap: 1.4rem; }
+.export { max-width: 110rem; display: grid; gap: 1.4rem; }
 .export > * { min-width: 0; }
 .picks { list-style: none; margin: 0; padding: .3rem .8rem; background: var(--paper); border: 1px solid var(--rule); columns: 20rem; max-height: 14rem; overflow: auto; }
 .picks label { display: block; padding: .3rem 0; overflow-wrap: anywhere; }
+.picks .quiet { font-size: .88rem; }
 .picks input { min-height: 0; accent-color: var(--ink); }
 .tiny { width: 4.5rem; min-height: 32px; padding: .1rem .4rem; }
 .map th { background: #f3f7fa; } .map select { min-width: 9rem; width: 100%; padding: .2rem .3rem; min-height: 32px; font-size: .92rem; }
@@ -119,7 +120,7 @@ details summary { cursor: pointer; color: var(--ink); }
 @media (max-width: 900px) {
   main { padding: 1rem 1rem 2rem; }
   .top { padding: 0 1rem; }
-  .review { grid-template-columns: minmax(0, 1fr); height: auto; margin: -1rem -1rem -2rem; }
+  .workspace { grid-template-columns: minmax(0, 1fr); height: auto; margin: -1rem -1rem -2rem; }
   .paper { border-right: 0; }
   .sheet { max-height: 45vh; }
   .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }

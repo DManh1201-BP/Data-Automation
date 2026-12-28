@@ -113,7 +113,7 @@ export function Review({ id, profiles }: { id: string; profiles: Profile[] }) {
   }
 
   return (
-    <div className="review">
+    <div className="workspace">
       <section className="paper" aria-label="Tài liệu gốc">
         <div className="tools">
           <a href="#/">Danh sách</a>

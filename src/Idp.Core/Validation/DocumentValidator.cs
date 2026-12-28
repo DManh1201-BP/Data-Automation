@@ -50,7 +50,7 @@ public static class DocumentValidator
         }
         var problem = FormatProblem(def.Type, value);
         if (problem is not null) Add(problem.Value.Blocking ? "error" : "warning", "format", $"{place}: {problem.Value.Message}");
-        else if (field!.Confidence < LowConfidence && field.Source != "user")
+        else if (field!.Confidence < LowConfidence && field.Source != "user" && def.Type != "integer")
             Add("warning", "confidence", $"{place}: độ tin cậy thấp, hãy đối chiếu với tài liệu gốc.");
     }
 

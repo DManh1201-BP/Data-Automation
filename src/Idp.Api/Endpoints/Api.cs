@@ -48,7 +48,7 @@ public static class ApiEndpoints
             if (!string.IsNullOrWhiteSpace(q)) query = query.Where(d => d.FileName.Contains(q) || d.Fields.Any(f => f.Value != null && f.Value.Contains(q)));
             return await query.OrderByDescending(d => d.CreatedAt).Take(500).Select(d => new
             {
-                d.Id, d.FileName, d.Status, d.TypeId, d.TypeConfidence, d.ErrorCount, d.WarningCount, d.FailureReason, d.CreatedAt, d.ProcessingSeconds
+                d.Id, d.FileName, d.Status, d.TypeId, d.TypeConfidence, d.ErrorCount, d.WarningCount, d.FailureReason, d.CreatedAt, d.ProcessingSeconds, d.DuplicateKey
             }).ToListAsync(ct);
         });
 

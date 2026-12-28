@@ -6,7 +6,7 @@ export type Issue = { severity: 'error' | 'warning'; code: string; message: stri
 export type Status = 'queued' | 'processing' | 'review' | 'approved' | 'exported' | 'failed'
 export type DocSummary = {
   id: string; fileName: string; status: Status; typeId: string | null; typeConfidence: number
-  errorCount: number; warningCount: number; failureReason: string | null; createdAt: string; processingSeconds: number | null
+  errorCount: number; warningCount: number; failureReason: string | null; createdAt: string; processingSeconds: number | null; duplicateKey: string | null
 }
 export type DocDetail = DocSummary & {
   pageCount: number; fields: Record<string, Value>; rows: Record<string, Value>[]; issues: Issue[]
