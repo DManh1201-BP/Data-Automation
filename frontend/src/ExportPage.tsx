@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { api, type DocSummary, type ExportRequest, type Profile, type Report, type SheetInfo, type Workbook } from './api'
-import { show, when } from './format'
+import { when } from './format'
+import { fieldOptions, Mapping, proposeMapping } from './Mapping'
 
 /** Two scans of one invoice must not be counted twice, so only the first copy is selected. */
 function firstCopies(docs: DocSummary[]) {
@@ -42,11 +43,7 @@ export function ExportPage({ profiles }: { profiles: Profile[] }) {
     if (workbookId) api.sheets(workbookId).then((s) => { setSheets(s); setSheet(s[0]) }).catch(fail)
   }, [workbookId])
 
-  const options = useMemo(() => {
-    if (!profile) return []
-    const list = mode === 'rows' ? [...(profile.columns ?? []).filter((c) => c.type !== 'integer'), ...profile.fields] : profile.fields
-    return list.filter((f, i) => list.findIndex((x) => x.name === f.name) === i)
-  }, [profile, mode])
+  const options = useMemo(() => fieldOptions(profile, mode), [profile, mode])
 
   const inspect = (headerRow?: number) => {
     setError('')
@@ -55,16 +52,7 @@ export function ExportPage({ profiles }: { profiles: Profile[] }) {
   }
   useEffect(() => { if (workbookId && sheet && typeId) inspect() }, [workbookId, sheet, typeId]) // eslint-disable-line
 
-  useEffect(() => {
-    if (!info) return
-    const next: Record<number, string> = {}
-    for (const c of info.columns) {
-      if (c.hasFormula) continue
-      if (c.suggested === 'stt') next[c.number] = '#'
-      else if (c.suggested && options.some((o) => o.name === c.suggested)) next[c.number] = c.suggested
-    }
-    setMapping(next)
-  }, [info, options])
+  useEffect(() => { if (info) setMapping(proposeMapping(info, options)) }, [info, options])
 
   const request: ExportRequest | null = info && chosen.size > 0 ? { workbookId, sheet, headerRow: info.headerRow, typeId, mode, mapping, documentIds: [...chosen] } : null
   const signature = [typeId, mode, info?.sheet, ...chosen].join('|')
@@ -95,11 +83,11 @@ export function ExportPage({ profiles }: { profiles: Profile[] }) {
 
   const sameType = docs.filter((d) => d.typeId === typeId)
   const copies = firstCopies(sameType)
-  const typeOf = (name: string) => options.find((o) => o.name === name)?.type ?? 'text'
 
   return (
     <div className="export">
-      <h1>Xuất dữ liệu vào file Excel có sẵn</h1>
+      <h1>Xuất ra một bản sao của file Excel</h1>
+      <p>Dùng khi bạn cần gửi kết quả đi. Để thêm dòng vào chính sổ bạn đang dùng, hãy mở <a href="#/registers">Sổ theo dõi</a>.</p>
       {error && <p className="banner" role="alert">{error}</p>}
 
       <section>
@@ -139,40 +127,7 @@ export function ExportPage({ profiles }: { profiles: Profile[] }) {
       {info && (
         <section>
           <h2>3. Ghép cột</h2>
-          <p>
-            Dòng tiêu đề{' '}
-            <input className="tiny" type="number" min={1} key={info.headerRow} defaultValue={info.headerRow} aria-label="Dòng tiêu đề" onBlur={(e) => { const n = Number(e.target.value); if (n > 0 && n !== info.headerRow) inspect(n) }} />.
-            {' '}Dữ liệu mới được ghi từ dòng {info.lastDataRow + 1}{info.totalRow ? `, phía trên dòng tổng (dòng ${info.totalRow})` : ''}.
-          </p>
-          <div className="scroll">
-            <table className="ledger">
-              <thead>
-                <tr>{info.columns.map((c) => <th key={c.number}>{c.letter}. {c.header}</th>)}</tr>
-                <tr className="map">
-                  {info.columns.map((c) => (
-                    <th key={c.number}>
-                      {c.hasFormula ? <span className="formula">Công thức, giữ nguyên</span> : (
-                        <select value={mapping[c.number] ?? ''} aria-label={`Dữ liệu cho cột ${c.header}`} onChange={(e) => setMapping((m) => { const n = { ...m }; if (e.target.value) n[c.number] = e.target.value; else delete n[c.number]; return n })}>
-                          <option value="">Để trống</option>
-                          <option value="#">Số thứ tự tiếp theo</option>
-                          {options.map((o) => <option key={o.name} value={o.name}>{o.label}</option>)}
-                        </select>
-                      )}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {records.slice(0, 8).map((r, i) => (
-                  <tr key={i}>{info.columns.map((c) => {
-                    const f = mapping[c.number]
-                    return <td key={c.number} className={f && f !== '#' && ['money', 'number', 'percent'].includes(typeOf(f)) ? 'num' : ''}>{c.hasFormula ? <span className="quiet">=</span> : f === '#' ? <span className="quiet">tự động</span> : f ? show(r[f], typeOf(f)) : ''}</td>
-                  })}</tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          {records.length > 8 && <p className="quiet">Còn {records.length - 8} dòng nữa.</p>}
+          <Mapping info={info} options={options} mapping={mapping} onChange={setMapping} onHeaderRow={inspect} records={records} />
           <div className="actions">
             <button className="primary" disabled={busy || records.length === 0 || Object.keys(mapping).length === 0} onClick={submit}>{busy ? 'Đang ghi…' : `Ghi ${records.length} dòng vào Excel`}</button>
             <span className="quiet">File gốc được giữ nguyên, kết quả là một bản mới.</span>

@@ -21,6 +21,8 @@ export type Report = {
 }
 export type ExportRequest = { workbookId: string; sheet: string; headerRow: number; typeId: string; mode: 'documents' | 'rows'; mapping: Record<number, string>; documentIds: string[] }
 export type ExportEntry = { id: string; sheet: string; typeId: string; createdAt: string; resultWorkbookId: string; fileName: string; documents: number; report: Report }
+export type Register = { id: string; name: string; filePath: string; sheet: string; typeId: string; mode: 'documents' | 'rows'; lastWrittenAt: string | null; exists: boolean }
+export type NewRegister = { name: string; path: string; sheet: string; headerRow: number; typeId: string; mode: 'documents' | 'rows'; mapping: Record<number, string> }
 export type SystemInfo = { tesseract: boolean; poppler: boolean; language: boolean; ai: boolean }
 
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
@@ -67,5 +69,10 @@ export const api = {
   workbookUrl: (id: string) => `/api/workbooks/${id}/file`,
   preview: (r: ExportRequest) => call<Record<string, string | null>[]>('/exports/preview', send('POST', r)),
   export: (r: ExportRequest) => call<{ id: string; workbookId: string; report: Report }>('/exports', send('POST', r)),
+  registers: () => call<Register[]>('/registers'),
+  inspectRegister: (path: string, typeId: string, sheet?: string, headerRow?: number) => call<{ path: string; sheets: string[]; info: SheetInfo }>('/registers/inspect', send('POST', { path, typeId, sheet, headerRow })),
+  addRegister: (r: NewRegister) => call<{ id: string }>('/registers', send('POST', r)),
+  removeRegister: (id: string) => call<void>(`/registers/${id}`, send('DELETE')),
+  writeRegister: (id: string, documentIds: string[]) => call<{ name: string; report: Report }>(`/registers/${id}/write`, send('POST', { documentIds })),
   exports: () => call<ExportEntry[]>('/exports'),
 }

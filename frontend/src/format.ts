@@ -28,7 +28,7 @@ export function read(text: string, type: string): string {
 }
 
 export const statusName: Record<Status, string> = {
-  queued: 'Chờ xử lý', processing: 'Đang đọc', review: 'Chờ kiểm tra', approved: 'Đã duyệt', exported: 'Đã xuất Excel', failed: 'Không đọc được',
+  queued: 'Chờ xử lý', processing: 'Đang đọc', review: 'Chờ kiểm tra', approved: 'Đã duyệt', exported: 'Đã ghi Excel', failed: 'Không đọc được',
 }
 
 export const sourceName: Record<string, string> = {

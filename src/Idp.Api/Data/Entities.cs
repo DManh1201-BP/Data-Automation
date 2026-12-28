@@ -87,6 +87,26 @@ public sealed class ExportItem
     public Guid DocumentId { get; set; }
 }
 
+/// <summary>
+/// An Excel file on this computer that approved documents are added to, such as the leave register of the HR department.
+/// The file itself is updated; a copy of the previous state is kept as a <see cref="Workbook"/>.
+/// </summary>
+public sealed class Register
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public string Name { get; set; } = "";
+    public string FilePath { get; set; } = "";
+    public string Sheet { get; set; } = "";
+    public int HeaderRow { get; set; }
+    public string TypeId { get; set; } = "";
+    public string Mode { get; set; } = "documents";
+    public string MappingJson { get; set; } = "{}";
+    /// <summary>Headings of the mapped columns. If they change later, writing stops instead of filling the wrong column.</summary>
+    public string HeadersJson { get; set; } = "{}";
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public DateTime? LastWrittenAt { get; set; }
+}
+
 public sealed class AuditLog
 {
     public int Id { get; set; }

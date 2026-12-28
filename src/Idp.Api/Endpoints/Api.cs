@@ -95,6 +95,12 @@ public static class ApiEndpoints
             return Results.File(files.Workbook(w.StoredName), Xlsx, name);
         });
 
+        api.MapGet("/registers", async (RegisterService s, CancellationToken ct) => await s.ListAsync(ct));
+        api.MapPost("/registers/inspect", async (RegisterProbe r, RegisterService s, CancellationToken ct) => await s.InspectAsync(r, ct));
+        api.MapPost("/registers", async (RegisterRequest r, RegisterService s, CancellationToken ct) => await s.AddAsync(r, ct));
+        api.MapDelete("/registers/{id:guid}", async (Guid id, RegisterService s, CancellationToken ct) => { await s.RemoveAsync(id, ct); return Results.NoContent(); });
+        api.MapPost("/registers/{id:guid}/write", async (Guid id, RegisterWrite r, RegisterService s, CancellationToken ct) => await s.WriteAsync(id, r.DocumentIds, ct));
+
         api.MapPost("/exports/preview", async (ExportRequest r, ExportService s, CancellationToken ct) => await s.RecordsAsync(r.TypeId, r.Mode, r.DocumentIds, ct));
         api.MapPost("/exports", async (ExportRequest r, ExportService s, CancellationToken ct) =>
         {

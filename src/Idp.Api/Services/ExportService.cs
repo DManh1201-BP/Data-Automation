@@ -37,10 +37,15 @@ public sealed class ExportService
 
     public async Task<SheetInfo> InspectAsync(Guid id, string sheet, string typeId, int? headerRow, CancellationToken ct)
     {
+        var package = Open(await BytesAsync(id, ct));
+        return Inspect(package, sheet, typeId, headerRow);
+    }
+
+    public SheetInfo Inspect(XlsxPackage package, string sheet, string typeId, int? headerRow)
+    {
         var fields = FieldsOf(Profile(typeId)).Values.ToList();
         // Any register can have a numbering column, even when the document type has no table.
         if (fields.All(f => f.Name != "stt")) fields.Add(new FieldDef { Name = "stt", Label = "STT", Type = "integer", Aliases = { "stt", "tt", "số thứ tự" } });
-        var package = Open(await BytesAsync(id, ct));
         return Guard(() => new SheetInspector(package).Inspect(sheet, fields, headerRow));
     }
 
@@ -105,13 +110,13 @@ public sealed class ExportService
     }
 
     private async Task<byte[]> BytesAsync(Guid id, CancellationToken ct) => await File.ReadAllBytesAsync(_files.Workbook((await FindAsync(id, ct)).StoredName), ct);
-    private DocProfile Profile(string id) => _catalog.Find(id) ?? throw new UserException("Loại tài liệu không hợp lệ.");
-    private static XlsxPackage Open(byte[] bytes) => Guard(() => new XlsxPackage(bytes));
+    public DocProfile Profile(string id) => _catalog.Find(id) ?? throw new UserException("Loại tài liệu không hợp lệ.");
+    public static XlsxPackage Open(byte[] bytes) => Guard(() => new XlsxPackage(bytes));
 
-    private static Dictionary<string, FieldDef> FieldsOf(DocProfile p) =>
+    public static Dictionary<string, FieldDef> FieldsOf(DocProfile p) =>
         p.Fields.Concat(p.Table?.Columns ?? new List<FieldDef>()).DistinctBy(f => f.Name).ToDictionary(f => f.Name);
 
-    private static T Guard<T>(Func<T> action)
+    public static T Guard<T>(Func<T> action)
     {
         try { return action(); }
         catch (Exception e) when (e is InvalidDataException or ArgumentException) { throw new UserException(e.Message); }

@@ -64,10 +64,13 @@ ws.conditional_formatting.add("H2:H3", DataBarRule(start_type="min", end_type="m
 s = wb.create_sheet("Báo cáo"); s["A1"] = "Tổng nhập"; s["B1"] = "=SUMIF('Nhập xuất'!D2:D3,\"Nhập\",'Nhập xuất'!J2:J3)"; s["A2"] = "Tổng xuất"; s["B2"] = "=SUMIF('Nhập xuất'!D2:D3,\"Xuất\",'Nhập xuất'!J2:J3)"
 wb.save(f"{OUT}/nhap-xuat-kho.xlsx")
 
-# 3. Leave register: headings only
+# 3. Leave register that is already in use
 wb = Workbook(); ws = wb.active; ws.title = "Nghỉ phép"; ws["A1"] = "THEO DÕI NGHỈ PHÉP"; ws["A1"].font = Font(bold=True, size=14)
 header(ws, 3, ["STT", "Họ và tên", "Số CCCD", "Phòng ban", "Từ ngày", "Đến ngày", "Số ngày", "Lý do"], [6, 26, 16, 16, 13, 13, 10, 34])
-style(ws, 4, ["0", None, "@", None, "dd/mm/yyyy", "dd/mm/yyyy", "0", None]); ws["G4"] = "=F4-E4+1"
+for r, v in [(4, (1, "Nguyễn Thị Mẫu", "001199000001", "Kế toán", dt.date(2026, 1, 12), dt.date(2026, 1, 13), None, "Việc gia đình")), (5, (2, "Trần Văn Giả Định", "001188000002", "Kinh doanh", dt.date(2026, 2, 2), dt.date(2026, 2, 6), None, "Về quê"))]:
+    style(ws, r, ["0", None, "@", None, "dd/mm/yyyy", "dd/mm/yyyy", "0", None])
+    for c, x in enumerate(v, 1): ws.cell(r, c, x)
+    ws.cell(r, 7, f"=F{r}-E{r}+1")
 wb.save(f"{OUT}/theo-doi-nghi-phep.xlsx")
 
 # 4. Department cost table

@@ -1,7 +1,8 @@
 // Drives the real application in a real browser: upload, review, correct, approve, export.
 // Needs the API on http://localhost:5080 with an empty data folder, and Google Chrome.
 import assert from 'node:assert/strict'
-import { mkdirSync, readdirSync } from 'node:fs'
+import { spawn } from 'node:child_process'
+import { copyFileSync, mkdirSync, readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { chromium } from 'playwright-core'
 
@@ -66,9 +67,59 @@ for (const d of docs.filter((x) => x.status === 'review')) {
 }
 const approved = (await get('/documents')).filter((d) => d.status === 'approved')
 
+// The HR case: one leave register on this computer, one new row for every approved request.
+const register = join(out, 'theo-doi-nghi-phep.xlsx')
+copyFileSync(join(root, 'samples/templates/theo-doi-nghi-phep.xlsx'), register)
+const inspect = async () => {
+  const response = await fetch(base + '/api/registers/inspect', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: register, typeId: 'admin_form' }) })
+  assert.equal(response.status, 200)
+  return (await response.json()).info
+}
+assert.equal((await inspect()).lastDataRow, 5)
+await page.goto(base + '/#/registers')
+await page.getByLabel('Loại tài liệu').selectOption('admin_form')
+await page.getByLabel('Đường dẫn file Excel').fill(`"${register}"`)
+await page.getByRole('button', { name: 'Mở sổ' }).click()
+await page.getByLabel('Tên sổ').fill('Sổ nghỉ phép')
+await shot('08-link-register')
+await page.getByRole('button', { name: 'Liên kết sổ này' }).click()
+await page.getByText('Đã liên kết Sổ nghỉ phép').waitFor()
+
+const openForm = async (file) => {
+  await page.goto(base + '/#/doc/' + docs.find((d) => d.fileName === file).id)
+  return page.getByRole('button', { name: 'Ghi vào Sổ nghỉ phép' })
+}
+let button = await openForm('admin_form_02_poor.jpg')
+if (process.platform === 'win32') {
+  // Excel keeps an open workbook readable for others but not writable.
+  const holder = spawn('powershell', ['-NoProfile', '-Command', `$f=[IO.File]::Open('${register}','Open','ReadWrite','Read'); 'held'; Start-Sleep 60`])
+  await new Promise((done) => holder.stdout.once('data', done))
+  await button.click()
+  await page.getByText('Sổ đang được mở trong Excel').waitFor()
+  await new Promise((done) => { holder.once('exit', done); holder.kill() })
+  assert.equal((await inspect()).lastDataRow, 5)
+  step('register open in Excel: clear message, nothing written')
+}
+await button.click()
+await page.getByText('Đã ghi vào Sổ nghỉ phép, dòng 6.').waitFor()
+await shot('09-written')
+button = await openForm('admin_form_01_digital.pdf')
+await button.click()
+await page.getByText('Đã ghi vào Sổ nghỉ phép, dòng 7.').waitFor()
+button = await openForm('admin_form_01_scan.jpg')
+await button.click()
+await page.getByText('đã được ghi trước đó').waitFor()
+const after = await inspect()
+assert.equal(after.lastDataRow, 7)
+assert.deepEqual(after.preview.slice(3).map((r) => r[0]), ['1', '2', '3', '4'])
+step('two leave requests added to the same register, a second copy refused')
+await page.goto(base + '/#/registers')
+await page.locator('.ledger').waitFor()
+await shot('10-registers')
+
 const cases = [
   ['invoice', 'bang-ke-hoa-don.xlsx', false], ['warehouse_slip', 'nhap-xuat-kho.xlsx', true],
-  ['admin_form', 'theo-doi-nghi-phep.xlsx', false], ['data_table', 'chi-phi-phong-ban.xlsx', true],
+  ['data_table', 'chi-phi-phong-ban.xlsx', true],
 ]
 for (const [type, file, perRow] of cases) {
   const keys = new Set()
@@ -94,7 +145,7 @@ for (const [type, file, perRow] of cases) {
   step(`${type}: ${mine.length} documents exported to ${file}`)
 }
 await page.goto(base + '/#/history')
-await page.waitForFunction(() => document.querySelectorAll('.ledger tbody tr').length === 4)
+await page.waitForFunction(() => document.querySelectorAll('.ledger tbody tr').length === 5)
 await shot('06-history')
 
 await page.setViewportSize({ width: 390, height: 844 })
