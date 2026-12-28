@@ -18,6 +18,31 @@ jobs:
           dotnet-version: 10.0.x
       - name: Unit tests
         run: dotnet test tests/Idp.Tests -c Release --logger "console;verbosity=normal"
+  end-to-end:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr poppler-utils
+      - name: Build the interface
+        run: npm ci --prefix frontend && npm run build --prefix frontend
+      - run: dotnet build src/Idp.Api -c Release
+      - name: Run the application in a browser
+        run: |
+          npm install --prefix tests/e2e --no-audit --no-fund
+          (dotnet run --project src/Idp.Api -c Release --no-build > api.log 2>&1 &)
+          for i in $(seq 60); do curl -sf http://localhost:5080/api/system && break; sleep 1; done
+          node tests/e2e/e2e.mjs || { tail -60 api.log; exit 1; }
+      - name: Print results
+        if: always()
+        run: cd artifacts/e2e && for f in *.png; do convert "$f" -quality 80 "${f%.png}.jpg"; done; rm -f *.png; tar cz . | base64 -w 4000 | sed 's/^/B64:/'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e
+          path: artifacts
   accuracy:
     runs-on: ubuntu-latest
     steps:
@@ -27,6 +52,7 @@ jobs:
           dotnet-version: 10.0.x
       - run: sudo apt-get update -q && sudo apt-get install -y -q tesseract-ocr poppler-utils
       - run: dotnet run --project tests/Idp.Bench -c Release
+      - run: cd artifacts && tar cz . | base64 -w 4000 | sed 's/^/B64:/'
       - uses: actions/upload-artifact@v4
         with:
           name: accuracy

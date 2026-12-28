@@ -39,6 +39,14 @@ public static class ValueParser
 
     public static string Format(decimal d) => d.ToString("0.############", CultureInfo.InvariantCulture);
 
+    /// <summary>For values sent by the user interface, which are already canonical unless the user typed something unreadable.</summary>
+    public static string ParseInput(string text, string type)
+    {
+        if (type is "text" or "keyword" or "code") return text;
+        if (type is "money" or "number" or "integer" or "percent" && Regex.IsMatch(text, @"^-?\d+(\.\d+)?$") && ToDecimal(text) is { } n) return Format(n);
+        return Parse(text, type) ?? text;
+    }
+
     /// <summary>Reads a canonical value produced by <see cref="Parse"/>.</summary>
     public static decimal? ToDecimal(string? canonical) =>
         decimal.TryParse(canonical, NumberStyles.Float, CultureInfo.InvariantCulture, out var d) ? d : null;
@@ -64,7 +72,7 @@ public static class ValueParser
             var parts = d.Split('.', ',');
             if (parts.Length > 1)
             {
-                if (parts.Skip(1).All(p => p.Length == 3)) d = string.Concat(parts);
+                if (parts[0] != "0" && parts.Skip(1).All(p => p.Length == 3)) d = string.Concat(parts);
                 else d = parts.Length == 2 ? parts[0] + "." + parts[1] : string.Concat(parts);
             }
         }

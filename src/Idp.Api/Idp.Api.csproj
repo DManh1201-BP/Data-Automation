@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="../Idp.Core/Idp.Core.csproj" />
+    <ProjectReference Include="../Idp.Imaging/Idp.Imaging.csproj" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="$(EfVersion)" />
+  </ItemGroup>
+</Project>
