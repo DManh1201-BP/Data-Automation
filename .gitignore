@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+node_modules/
+dist/
+artifacts/
+data/
+logs/
+# Tools downloaded by scripts/setup.ps1
+tools/poppler/
+# The report carries student IDs, so it stays out of the public repository
+docs/*.docx
+*.user
+appsettings.Local.json

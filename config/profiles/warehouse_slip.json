@@ -1,0 +1,219 @@
+{
+  "id": "warehouse_slip",
+  "name": "Phiếu nhập/xuất kho",
+  "keywords": [
+    [
+      "phiếu nhập kho",
+      5
+    ],
+    [
+      "phiếu xuất kho",
+      5
+    ],
+    [
+      "thủ kho",
+      1.5
+    ],
+    [
+      "người giao",
+      1
+    ],
+    [
+      "người nhận",
+      1
+    ],
+    [
+      "kho",
+      0.5
+    ]
+  ],
+  "duplicateKey": [
+    "organization",
+    "slipType",
+    "slipNumber"
+  ],
+  "fields": [
+    {
+      "name": "slipType",
+      "label": "Loại phiếu",
+      "type": "keyword",
+      "aliases": [],
+      "required": true,
+      "keywords": {
+        "phiếu nhập kho": "Nhập",
+        "phiếu xuất kho": "Xuất"
+      }
+    },
+    {
+      "name": "slipNumber",
+      "label": "Số phiếu",
+      "type": "code",
+      "aliases": [
+        "số phiếu",
+        "số"
+      ],
+      "required": true
+    },
+    {
+      "name": "slipDate",
+      "label": "Ngày",
+      "type": "date",
+      "aliases": [
+        "ngày lập",
+        "ngày"
+      ],
+      "required": true,
+      "freeDate": true
+    },
+    {
+      "name": "organization",
+      "label": "Đơn vị",
+      "type": "text",
+      "aliases": [
+        "đơn vị",
+        "tên đơn vị",
+        "công ty"
+      ],
+      "required": false
+    },
+    {
+      "name": "partner",
+      "label": "Người giao/nhận",
+      "type": "text",
+      "aliases": [
+        "họ và tên người giao",
+        "họ và tên người nhận",
+        "người giao",
+        "người nhận",
+        "người giao hàng",
+        "người nhận hàng"
+      ],
+      "required": true
+    },
+    {
+      "name": "reason",
+      "label": "Lý do",
+      "type": "text",
+      "aliases": [
+        "lý do",
+        "lý do xuất kho",
+        "lý do nhập kho",
+        "nội dung"
+      ],
+      "required": false
+    },
+    {
+      "name": "warehouse",
+      "label": "Kho",
+      "type": "text",
+      "aliases": [
+        "nhập tại kho",
+        "xuất tại kho",
+        "kho",
+        "tại kho"
+      ],
+      "required": true
+    },
+    {
+      "name": "totalAmount",
+      "label": "Tổng tiền",
+      "type": "money",
+      "aliases": [
+        "tổng cộng",
+        "tổng tiền",
+        "cộng"
+      ],
+      "required": false
+    }
+  ],
+  "table": {
+    "columns": [
+      {
+        "name": "stt",
+        "label": "STT",
+        "type": "integer",
+        "aliases": [
+          "stt",
+          "tt"
+        ],
+        "required": false
+      },
+      {
+        "name": "itemName",
+        "label": "Tên hàng",
+        "type": "text",
+        "aliases": [
+          "tên hàng hóa",
+          "tên vật tư",
+          "tên hàng",
+          "tên nhãn hiệu quy cách"
+        ],
+        "required": true
+      },
+      {
+        "name": "itemCode",
+        "label": "Mã hàng",
+        "type": "code",
+        "aliases": [
+          "mã số",
+          "mã hàng",
+          "mã vật tư"
+        ],
+        "required": false
+      },
+      {
+        "name": "unit",
+        "label": "ĐVT",
+        "type": "text",
+        "aliases": [
+          "đơn vị tính",
+          "đvt"
+        ],
+        "required": false
+      },
+      {
+        "name": "quantity",
+        "label": "Số lượng",
+        "type": "number",
+        "aliases": [
+          "số lượng",
+          "sl",
+          "thực nhập",
+          "thực xuất"
+        ],
+        "required": true
+      },
+      {
+        "name": "unitPrice",
+        "label": "Đơn giá",
+        "type": "money",
+        "aliases": [
+          "đơn giá"
+        ],
+        "required": false
+      },
+      {
+        "name": "amount",
+        "label": "Thành tiền",
+        "type": "money",
+        "aliases": [
+          "thành tiền"
+        ],
+        "required": false
+      }
+    ]
+  },
+  "rules": [
+    {
+      "kind": "rowProduct",
+      "a": "quantity",
+      "b": "unitPrice",
+      "result": "amount"
+    },
+    {
+      "kind": "columnSum",
+      "column": "amount",
+      "field": "totalAmount"
+    }
+  ]
+}

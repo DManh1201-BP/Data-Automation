@@ -1,0 +1,165 @@
+{
+  "id": "admin_form",
+  "name": "Biểu mẫu, đơn từ",
+  "keywords": [
+    [
+      "đơn xin",
+      4
+    ],
+    [
+      "cộng hòa xã hội chủ nghĩa việt nam",
+      1.5
+    ],
+    [
+      "độc lập tự do hạnh phúc",
+      1
+    ],
+    [
+      "kính gửi",
+      1.5
+    ],
+    [
+      "tôi tên là",
+      1.5
+    ],
+    [
+      "họ và tên",
+      1
+    ],
+    [
+      "cccd",
+      1
+    ],
+    [
+      "ngày sinh",
+      1
+    ],
+    [
+      "người làm đơn",
+      1.5
+    ]
+  ],
+  "duplicateKey": [
+    "idNumber",
+    "fromDate",
+    "toDate"
+  ],
+  "fields": [
+    {
+      "name": "fullName",
+      "label": "Họ và tên",
+      "type": "text",
+      "aliases": [
+        "họ và tên",
+        "tôi tên là",
+        "họ tên"
+      ],
+      "required": true
+    },
+    {
+      "name": "birthDate",
+      "label": "Ngày sinh",
+      "type": "date",
+      "aliases": [
+        "ngày sinh",
+        "sinh ngày"
+      ],
+      "required": false
+    },
+    {
+      "name": "idNumber",
+      "label": "Số CCCD",
+      "type": "idNumber",
+      "aliases": [
+        "số cccd",
+        "cmnd/cccd",
+        "cccd",
+        "số cmnd",
+        "căn cước công dân"
+      ],
+      "required": true
+    },
+    {
+      "name": "phone",
+      "label": "Điện thoại",
+      "type": "phone",
+      "aliases": [
+        "số điện thoại",
+        "điện thoại",
+        "sđt"
+      ],
+      "required": false
+    },
+    {
+      "name": "address",
+      "label": "Địa chỉ",
+      "type": "text",
+      "aliases": [
+        "địa chỉ",
+        "nơi ở hiện nay",
+        "địa chỉ thường trú",
+        "chỗ ở hiện nay"
+      ],
+      "required": false
+    },
+    {
+      "name": "position",
+      "label": "Chức vụ",
+      "type": "text",
+      "aliases": [
+        "chức vụ",
+        "chức danh"
+      ],
+      "required": false
+    },
+    {
+      "name": "department",
+      "label": "Phòng ban",
+      "type": "text",
+      "aliases": [
+        "phòng ban",
+        "bộ phận",
+        "đơn vị công tác"
+      ],
+      "required": false
+    },
+    {
+      "name": "fromDate",
+      "label": "Từ ngày",
+      "type": "date",
+      "aliases": [
+        "từ ngày",
+        "nghỉ từ ngày"
+      ],
+      "required": true
+    },
+    {
+      "name": "toDate",
+      "label": "Đến ngày",
+      "type": "date",
+      "aliases": [
+        "đến ngày",
+        "đến hết ngày"
+      ],
+      "required": true
+    },
+    {
+      "name": "reason",
+      "label": "Lý do",
+      "type": "text",
+      "aliases": [
+        "lý do",
+        "lý do nghỉ"
+      ],
+      "required": true
+    }
+  ],
+  "table": null,
+  "rules": [
+    {
+      "kind": "dateOrder",
+      "a": "fromDate",
+      "b": "toDate"
+    }
+  ]
+}
