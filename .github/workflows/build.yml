@@ -37,7 +37,7 @@ jobs:
           node tests/e2e/e2e.mjs || { tail -60 api.log; exit 1; }
       - name: Print results
         if: always()
-        run: cd artifacts/e2e && for f in *.png; do convert "$f" -quality 80 "${f%.png}.jpg"; done; rm -f *.png; tar cz . | base64 -w 4000 | sed 's/^/B64:/'
+        run: cd artifacts/e2e && tar cz . | base64 -w 4000 | sed 's/^/B64:/'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

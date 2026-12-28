@@ -48,7 +48,7 @@ main { padding: 1.25rem 1.5rem 3rem; }
 .filters button { border-radius: 0; margin-left: -1px; }
 .filters button[aria-pressed='true'] { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-.scroll { overflow-x: auto; background: var(--paper); border-top: 2px solid var(--rule-strong); }
+.scroll { position: relative; overflow-x: auto; background: var(--paper); border-top: 2px solid var(--rule-strong); }
 .ledger { border-collapse: collapse; width: 100%; }
 .ledger th { text-align: left; font-weight: 500; color: var(--ink-strong); padding: .55rem .7rem; border-bottom: 1px solid var(--rule-strong); white-space: nowrap; }
 .ledger td { padding: .5rem .7rem; border-bottom: 1px solid var(--rule); }

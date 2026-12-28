@@ -19,7 +19,7 @@ page.setDefaultTimeout(20000)
 const problems = []
 page.on('pageerror', (e) => problems.push(String(e)))
 page.on('dialog', (d) => d.accept())
-const shot = (name) => page.screenshot({ path: join(out, name + '.png') })
+const shot = (name) => page.screenshot({ path: join(out, name + '.jpg'), type: 'jpeg', quality: 82 })
 
 await page.goto(base)
 await page.locator('.empty').waitFor()
