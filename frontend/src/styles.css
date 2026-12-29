@@ -95,7 +95,7 @@ input.warning { box-shadow: inset 0 -2px 0 #d9a400; }
 .edit td:last-child { padding: 0 .5rem; }
 .edit input { width: 100%; min-width: 4.2rem; border: 0; border-radius: 0; background: none; padding: .4rem .5rem; }
 .edit input.error { background: var(--stamp-pale); }
-.edit .c-text { min-width: 9rem; } .edit .c-money { min-width: 7.5rem; text-align: right; } .edit .c-number { text-align: right; } .edit .c-integer { width: 3.5rem; text-align: right; }
+.edit .c-text { min-width: 9rem; } .edit .c-code { min-width: 9.5rem; } .edit .c-money { min-width: 7.5rem; text-align: right; } .edit .c-number { text-align: right; } .edit .c-integer { width: 3.5rem; text-align: right; }
 .edit .link { text-decoration: none; color: var(--quiet); }
 .data > .small { align-self: flex-start; }
 details summary { cursor: pointer; color: var(--ink); }

@@ -51,20 +51,31 @@ public static class GridExtractor
 
     private static ExtractionResult Read(GridSheet sheet, DocProfile profile, IReadOnlyList<GridSheet> book, double confidence)
     {
-        var picture = GridLayout.Arrange(sheet, out var boxes);
+        var header = FindHeader(sheet, profile);
+        var body = header is null ? default : Body(sheet, profile, header);
+        // Unused numbered lines only push the useful part out of sight.
+        var used = header is null ? null : body.Rows.Select(r => r.Values.First().Row).ToHashSet();
+        var visible = header is null ? sheet : sheet with { Cells = sheet.Cells.Where(c => c.Row <= header.Row || c.Row > body.Last || used!.Contains(c.Row) || body.Total?.Values.First().Row == c.Row).ToList() };
+        var picture = GridLayout.Arrange(visible, out var boxes);
         var page = new PageLayout { Number = 1, Width = picture.Width, Height = picture.Height, Grid = sheet };
         var result = new ExtractionResult { TypeId = profile.Id, TypeConfidence = confidence, Picture = picture, RawText = string.Join('\n', sheet.Cells.GroupBy(c => c.Row).Select(r => string.Join('\t', r.Select(c => c.Text)))) };
 
         var totals = new Dictionary<string, FieldValue>();
         var free = sheet;
-        if (FindHeader(sheet, profile) is { } header)
+        if (header is not null)
         {
-            var (rows, total, last) = Body(sheet, profile, header);
+            var (rows, total, last) = body;
             foreach (var cells in rows) result.Rows.Add(ToRow(cells, header, profile, boxes));
             if (total is not null) foreach (var (name, cell) in ToRow(total, header, profile, boxes).Cells) totals[name] = cell;
             free = sheet with { Cells = sheet.Cells.Where(c => c.Row < header.Row || c.Row > last).ToList() };
         }
         DocumentExtractor.ReadFields(profile, ToLines(free, boxes, page), new[] { page }, totals, result);
+        // In a worksheet the total often stands under its column without a label of its own.
+        foreach (var rule in profile.Rules.Where(r => r.Kind == "columnSum" && r.Column is not null))
+        {
+            var target = result.Fields.FirstOrDefault(f => f.Name == rule.Field);
+            if (target is { Value: null } && totals.TryGetValue(rule.Column!, out var total)) (target.Value, target.Box) = (total.Value, total.Box);
+        }
         foreach (var f in result.Fields.Where(f => f.Value is not null)) { f.Source = "sheet"; f.Confidence = 1; }
         Complete(result, profile, book);
         return result;

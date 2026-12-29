@@ -140,7 +140,8 @@ public class GridTests
     {
         var (file, report) = Append(2);
         Assert.Equal((63, 64, 0), (report.FirstRow, report.LastRow, report.RowsInserted));
-        Assert.Empty(report.NotCalculated!);
+        // Only the lookup into the missing workbook cannot be known; it is named instead of guessed.
+        Assert.Equal(new[] { "Giao hang!W63", "Giao hang!W64" }, report.NotCalculated!.OrderBy(x => x));
         var before = new XlsxPackage(Register);
         var after = new XlsxPackage(file);
         Assert.Equal(before.Bytes("xl/vbaProject.bin"), after.Bytes("xl/vbaProject.bin"));

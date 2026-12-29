@@ -18,12 +18,13 @@ Tài liệu thử nghiệm nằm ở `samples/documents`, file Excel mẫu ở `
 
 | Step | What happens |
 | --- | --- |
-| Upload | PDF, PNG, JPG. File type is checked by content; identical files are rejected. |
+| Upload | PDF; pictures (PNG, JPG, WEBP, BMP); Excel (.xlsx, .xlsm, .xls, .xlsb); Word (.docx); CSV. File type is checked by content; identical files are rejected. |
 | Read | PDFs with a text layer are read directly. Scans are straightened, table lines are located and erased, then Tesseract reads the text. |
-| Classify and extract | A JSON profile per document type (`config/profiles`) lists labels, columns and rules: invoice, stock slip, administrative form, data table. |
+| Read Excel, Word, CSV | Cells are read directly, without recognition. In a workbook with many sheets the visible sheet that matches best is used. Macros are never run. |
+| Classify and extract | A JSON profile per document type (`config/profiles`) lists labels, columns and rules: invoice, export invoice, stock slip, administrative form, data table. |
 | Check | Missing values, wrong formats, tax code check digit, arithmetic (quantity × price, sums, VAT), duplicate rows and documents. |
 | Review | Original page and data side by side; the source of each value is highlighted. Errors block approval. |
-| Write to a register | Link an Excel file on this computer once. Each approved document then becomes a new row in that same file with one click. A copy of the file is kept before every write, and writing stops if the file is open in Excel or its headings changed. |
+| Write to a register | Link an Excel file on this computer once. Each approved document then becomes a new row in that same file with one click. A copy of the file is kept before every write, and writing stops if the file is open in Excel, its headings changed or the document is already in it. Registers may be .xlsx or .xlsm; macros are kept. |
 | Export a copy | Fills prepared blank rows, inserts more above the total row if needed, and moves every formula, chart, format and named range with them. The uploaded workbook is never overwritten. |
 
 ## Structure
@@ -49,6 +50,10 @@ npm run dev                                   # with the API running on port 508
 npm run build                                 # writes to src/Idp.Api/wwwroot
 ```
 
+## Private settings
+
+Files in `config/profiles.local` have the same format as `config/profiles`, replace a public profile with the same `id`, and are ignored by git. Use them for layouts, sheet names and column mappings that belong to one customer. Never commit customer files: `*.xlsm` and `samples/private/` are ignored as well.
+
 ## Optional AI step
 
 Off by default. When on, it sends the recognised **text** of a document to the configured service and only fills fields that OCR left empty. Every such value must occur in the document and is marked for review.
@@ -65,4 +70,6 @@ and put the key in the `IDP_AI_KEY` environment variable. Any service with an Op
 
 - No sign-in: the server listens on `localhost` only. Do not expose it to a network.
 - Accuracy was measured on synthetic documents in a small number of layouts. Real documents will be harder.
-- Handwriting is not supported. `.xls` and `.xlsm` files are not accepted.
+- Handwriting is not supported.
+- Registers must be `.xlsx` or `.xlsm`; `.xls` and `.xlsb` can only be read.
+- When a register has formulas that read another workbook, only formulas affected by the new rows are calculated, so stored values of the others are kept. New formulas that need the other workbook are reported and get their value in Excel.

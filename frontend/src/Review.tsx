@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { api, type Box, type DocDetail, type FieldDef, type Issue, type Profile, type Register, type Value } from './api'
+import { missing } from './Registers'
 import { isNumeric, read, show, sourceName, statusName, when } from './format'
 
 type Texts = Record<string, string>
@@ -89,7 +90,7 @@ export function Review({ id, profiles }: { id: string; profiles: Profile[] }) {
   const write = (r: Register) => run(async () => {
     const done = await api.writeRegister(r.id, [id])
     await load()
-    setMessage(`Đã ghi vào ${r.name}, dòng ${done.report.firstRow}${done.report.lastRow > done.report.firstRow ? ` đến ${done.report.lastRow}` : ''}.`)
+    setMessage(`Đã ghi vào ${r.name}, dòng ${done.report.firstRow}${done.report.lastRow > done.report.firstRow ? ` đến ${done.report.lastRow}` : ''}.${missing(done.report)}`)
   })
   const reprocess = (type?: string) => {
     if (dirty && !window.confirm('Các chỉnh sửa chưa lưu sẽ mất. Vẫn đọc lại tài liệu?')) return
