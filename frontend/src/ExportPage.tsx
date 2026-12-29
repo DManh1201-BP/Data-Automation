@@ -28,9 +28,9 @@ export function ExportPage({ profiles }: { profiles: Profile[] }) {
       setDocs(ready)
       setWorkbooks(w)
       const first = ready[0]?.typeId
-      if (first) { setTypeId(first); setChosen(firstCopies(ready.filter((x) => x.typeId === first))) }
+      if (first) { setTypeId(first); setMode(profiles.find((p) => p.id === first)?.defaultMode ?? 'documents'); setChosen(firstCopies(ready.filter((x) => x.typeId === first))) }
     }).catch(fail)
-  }, [])
+  }, [profiles])
 
   useEffect(() => {
     setSheets([]); setSheet(''); setInfo(null)
@@ -87,7 +87,7 @@ export function ExportPage({ profiles }: { profiles: Profile[] }) {
       <section>
         <h2>1. Chọn tài liệu đã duyệt</h2>
         <div className="bar">
-          <select value={typeId} aria-label="Loại tài liệu" onChange={(e) => { setTypeId(e.target.value); setMode('documents'); setChosen(firstCopies(docs.filter((d) => d.typeId === e.target.value))) }}>
+          <select value={typeId} aria-label="Loại tài liệu" onChange={(e) => { setTypeId(e.target.value); setMode(profiles.find((p) => p.id === e.target.value)?.defaultMode ?? 'documents'); setChosen(firstCopies(docs.filter((d) => d.typeId === e.target.value))) }}>
             {profiles.filter((p) => docs.some((d) => d.typeId === p.id)).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
           {profile?.columns && (
@@ -107,7 +107,7 @@ export function ExportPage({ profiles }: { profiles: Profile[] }) {
       <section>
         <h2>2. Chọn file Excel</h2>
         <div className="bar">
-          <label className="file">Tải file .xlsx lên<input type="file" accept=".xlsx" onChange={(e) => { void uploadWorkbook(e.target.files?.[0]); e.target.value = '' }} /></label>
+          <label className="file">Tải file Excel lên<input type="file" accept=".xlsx,.xlsm" onChange={(e) => { void uploadWorkbook(e.target.files?.[0]); e.target.value = '' }} /></label>
           {workbooks.length > 0 && (
             <select value={workbookId} onChange={(e) => setWorkbookId(e.target.value)} aria-label="File Excel đã có">
               <option value="">Hoặc chọn file đã có…</option>

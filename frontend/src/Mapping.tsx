@@ -13,7 +13,7 @@ export function fieldOptions(profile: Profile | undefined, mode: Mode): FieldDef
 export function proposeMapping(info: SheetInfo, options: FieldDef[]): Record<number, string> {
   const mapping: Record<number, string> = {}
   for (const c of info.columns) {
-    if (c.hasFormula) continue
+    if (c.hasFormula || c.prefilled) continue
     if (c.suggested === 'stt') mapping[c.number] = '#'
     else if (c.suggested && options.some((o) => o.name === c.suggested)) mapping[c.number] = c.suggested
   }
@@ -44,17 +44,18 @@ export function Mapping({ info, options, mapping, onChange, onHeaderRow, records
       <p>
         Dòng tiêu đề{' '}
         <input className="tiny" type="number" min={1} key={info.headerRow} defaultValue={info.headerRow} aria-label="Dòng tiêu đề" onBlur={(e) => { const n = Number(e.target.value); if (n > 0 && n !== info.headerRow) onHeaderRow(n) }} />.
-        {' '}Dữ liệu mới được ghi từ dòng {info.lastDataRow + 1}{info.totalRow ? `, phía trên dòng tổng (dòng ${info.totalRow})` : ''}.
+        {' '}Dữ liệu mới được ghi từ dòng {info.lastDataRow + 1}{info.totalRow ? `, phía trên dòng tổng (dòng ${info.totalRow})` : ''}.{info.columns.some((c) => c.sample) && ' Hàng chữ nghiêng là dòng gần nhất trong sổ, để bạn đối chiếu.'}
       </p>
       <div className="scroll">
         <table className="ledger">
           <thead>
-            <tr>{info.columns.map((c) => <th key={c.number}>{c.letter}. {c.header}</th>)}</tr>
+            <tr>{info.columns.map((c) => <th key={c.number}>{c.letter}. {c.header || <span className="quiet">(không có tiêu đề)</span>}</th>)}</tr>
+            {info.columns.some((c) => c.sample) && <tr className="sample">{info.columns.map((c) => <td key={c.number} title={c.sample}>{c.sample}</td>)}</tr>}
             <tr className="map">
               {info.columns.map((c) => (
                 <th key={c.number}>
-                  {c.hasFormula ? <span className="formula">Công thức, giữ nguyên</span> : (
-                    <select value={mapping[c.number] ?? ''} aria-label={`Dữ liệu cho cột ${c.header}`} onChange={(e) => set(c.number, e.target.value)}>
+                  {c.hasFormula ? <span className="formula">Công thức, giữ nguyên</span> : c.prefilled ? <span className="formula">Đã điền sẵn</span> : (
+                    <select value={mapping[c.number] ?? ''} aria-label={`Dữ liệu cho cột ${c.letter} ${c.header}`} onChange={(e) => set(c.number, e.target.value)}>
                       <option value="">Để trống</option>
                       <option value="#">Số thứ tự tiếp theo</option>
                       {options.map((o) => <option key={o.name} value={o.name}>{o.label}</option>)}

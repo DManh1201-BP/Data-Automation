@@ -1,3 +1,5 @@
+using System.Text.RegularExpressions;
+using Idp.Core.Grid;
 using Idp.Core.Model;
 using Idp.Core.Ocr;
 using Idp.Core.Text;
@@ -18,6 +20,11 @@ public sealed class DocumentExtractor
 
     public async Task<ExtractionResult> ExtractAsync(IReadOnlyList<PageLayout> pages, string? forcedType, CancellationToken ct)
     {
+        if (pages.Any(p => p.Grid is not null))
+        {
+            var sheets = pages.Where(p => p.Grid is not null).Select(p => p.Grid!).ToList();
+            return await Task.Run(() => GridExtractor.Extract(sheets, _catalog, forcedType), ct);
+        }
         var pageLines = pages.Select(p => LineBuilder.Build(p.Words, p.Number)).ToList();
         var all = pageLines.SelectMany(l => l).ToList();
         if (all.Count == 0) throw new InvalidDataException("Không tìm thấy chữ nào trong tài liệu.");
@@ -138,7 +145,7 @@ public sealed class DocumentExtractor
         return (string.Join(' ', words.Select(w => w.Text)), words.Count == 0 ? 0 : words.Average(w => w.Confidence));
     }
 
-    private static void ReadFields(DocProfile profile, List<TextLine> lines, IReadOnlyList<PageLayout> pages,
+    public static void ReadFields(DocProfile profile, List<TextLine> lines, IReadOnlyList<PageLayout> pages,
         Dictionary<string, FieldValue> totals, ExtractionResult result)
     {
         var candidates = new List<(double Score, int Line, FieldDef Def, string Value)>();
@@ -165,15 +172,21 @@ public sealed class DocumentExtractor
                     var to = def.Before is not null && lineOf.TryGetValue(def.Before, out var b) ? b : int.MaxValue;
                     if (i <= from || i >= to) continue;
                 }
-                var value = ValueParser.Parse(text, def.Type);
-                if (value is null) continue;
+                var value = GridExtractor.Exact(lines[i].Words[^1].Canonical, def.Type) ?? ValueParser.Parse(text, def.Type);
+                if (value is null || !Fits(def, value)) continue;
                 found[def.Name] = Make(def, value, lines[i], Math.Min(1, score), pages);
                 lineOf[def.Name] = i;
             }
 
         foreach (var def in profile.Fields.Where(d => !found.ContainsKey(d.Name)))
         {
-            if (def.FreeDate)
+            var direct = def.Pattern is null ? null : lines.Select(l => (Line: l, Match: Regex.Match(l.Text, def.Pattern))).FirstOrDefault(x => x.Match.Success).Match;
+            if (direct is not null)
+            {
+                var line = lines.First(l => Regex.IsMatch(l.Text, def.Pattern!));
+                found[def.Name] = Make(def, direct.Value, line, 1, pages);
+            }
+            else if (def.FreeDate)
             {
                 var line = lines.FirstOrDefault(l => ValueParser.Date(l.Text) is not null);
                 if (line is not null) found[def.Name] = Make(def, ValueParser.Date(line.Text)!, line, 1, pages);
@@ -192,6 +205,8 @@ public sealed class DocumentExtractor
         foreach (var def in profile.Fields)
             result.Fields.Add(found.GetValueOrDefault(def.Name) ?? new FieldValue { Name = def.Name, Confidence = 0 });
     }
+
+    private static bool Fits(FieldDef def, string value) => def.Pattern is null || Regex.IsMatch(value, def.Pattern);
 
     private static FieldValue Make(FieldDef def, string value, TextLine line, double labelScore, IReadOnlyList<PageLayout> pages)
     {

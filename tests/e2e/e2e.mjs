@@ -117,6 +117,30 @@ await page.goto(base + '/#/registers')
 await page.getByText('Bỏ qua 1 bản trùng').waitFor()
 await shot('10-registers')
 
+// An export invoice in Excel goes line by line into a delivery register with macros.
+const delivery = join(out, 'delivery.xlsm')
+copyFileSync(join(root, 'tests/Idp.Tests/fixtures/register-xlsm.bin'), delivery)
+await page.getByRole('button', { name: 'Liên kết sổ khác' }).click()
+await page.getByLabel('Loại tài liệu').selectOption('commercial_invoice')
+await page.getByLabel('Đường dẫn file Excel').fill(delivery)
+await page.getByRole('button', { name: 'Mở sổ' }).click()
+await page.getByLabel('Tên sổ').fill('Sổ giao hàng')
+await page.getByLabel('Dữ liệu cho cột A Mã kho hàng').selectOption('invoiceNo')
+await page.getByLabel('Dữ liệu cho cột E').selectOption('partNo')
+await page.getByLabel('Dữ liệu cho cột Q Đơn giá bán').selectOption('unitPrice')
+await shot('11-link-xlsm')
+await page.getByRole('button', { name: 'Liên kết sổ này' }).click()
+await page.getByText('Đã liên kết Sổ giao hàng').waitFor()
+const pack = docs.find((d) => d.fileName === 'commercial_invoice_01.xlsx')
+await page.goto(base + '/#/doc/' + pack.id)
+await page.waitForFunction(() => document.querySelector('.page img')?.naturalWidth > 0)
+await page.getByLabel('Dòng 2, Đơn giá').focus()
+await page.locator('.mark').waitFor()
+await shot('12-excel-input')
+await page.getByRole('button', { name: 'Ghi vào Sổ giao hàng' }).click()
+await page.getByText('Đã ghi vào Sổ giao hàng, dòng 63 đến 65.').waitFor()
+step('Excel invoice written line by line to an .xlsm register')
+
 const cases = [
   ['invoice', 'bang-ke-hoa-don.xlsx', false], ['warehouse_slip', 'nhap-xuat-kho.xlsx', true],
   ['data_table', 'chi-phi-phong-ban.xlsx', true],
@@ -145,7 +169,7 @@ for (const [type, file, perRow] of cases) {
   step(`${type}: ${mine.length} documents exported to ${file}`)
 }
 await page.goto(base + '/#/history')
-await page.waitForFunction(() => document.querySelectorAll('.ledger tbody tr').length === 5)
+await page.waitForFunction(() => document.querySelectorAll('.ledger tbody tr').length === 6)
 await shot('06-history')
 
 await page.setViewportSize({ width: 390, height: 844 })

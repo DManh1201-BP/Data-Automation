@@ -1,4 +1,5 @@
 using System.Globalization;
+using Idp.Core.Grid;
 using Idp.Core.Imaging;
 using Idp.Core.Model;
 
@@ -16,9 +17,11 @@ public sealed class DocumentReader
     private readonly ToolPaths _tools;
     private readonly IOcrEngine _ocr;
     private readonly IImageCodec _codec;
+    private readonly ILegacyWorkbookReader? _legacy;
 
-    public DocumentReader(ToolPaths tools, IOcrEngine ocr, IImageCodec codec)
+    public DocumentReader(ToolPaths tools, IOcrEngine ocr, IImageCodec codec, ILegacyWorkbookReader? legacy = null)
     {
+        _legacy = legacy;
         _tools = tools;
         _ocr = ocr;
         _codec = codec;
@@ -27,6 +30,15 @@ public sealed class DocumentReader
     public async Task<List<PageLayout>> ReadAsync(string path, CancellationToken ct)
     {
         var bytes = await File.ReadAllBytesAsync(path, ct);
+        var sheets = FileKind.Extension(bytes, path) switch
+        {
+            ".xlsx" or ".xlsm" => GridReaders.Workbook(bytes),
+            ".xls" or ".xlsb" => _legacy?.Read(bytes) ?? throw new InvalidDataException("Chưa hỗ trợ định dạng Excel này."),
+            ".docx" => GridReaders.Word(bytes),
+            ".csv" => GridReaders.Csv(bytes),
+            _ => null
+        };
+        if (sheets is not null) return sheets.Select((s, i) => new PageLayout { Number = i + 1, Width = 1, Height = 1, Grid = s }).ToList();
         if (!FileKind.IsPdf(bytes)) return new List<PageLayout> { await OcrPageAsync(_codec.Decode(bytes), 1, ct) };
 
         if (_tools.PdfToText is null || _tools.PdfToPpm is null)
@@ -93,5 +105,35 @@ public static class FileKind
     public static bool IsJpeg(ReadOnlySpan<byte> b) => b.Length > 3 && b[0] == 0xFF && b[1] == 0xD8 && b[2] == 0xFF;
     public static bool IsZip(ReadOnlySpan<byte> b) => b.Length > 4 && b[0] == (byte)'P' && b[1] == (byte)'K' && b[2] == 3 && b[3] == 4;
 
-    public static string? Extension(ReadOnlySpan<byte> b) => IsPdf(b) ? ".pdf" : IsPng(b) ? ".png" : IsJpeg(b) ? ".jpg" : null;
+    public static bool IsWebp(ReadOnlySpan<byte> b) => b.Length > 12 && b[..4].SequenceEqual("RIFF"u8) && b[8..12].SequenceEqual("WEBP"u8);
+    public static bool IsBmp(ReadOnlySpan<byte> b) => b.Length > 26 && b[0] == (byte)'B' && b[1] == (byte)'M' && b[6] == 0 && b[7] == 0 && b[8] == 0 && b[9] == 0;
+    /// <summary>The container of Office files before 2007, also used for encrypted new ones.</summary>
+    public static bool IsOldOffice(ReadOnlySpan<byte> b) => b.Length > 8 && b[0] == 0xD0 && b[1] == 0xCF && b[2] == 0x11 && b[3] == 0xE0;
+
+    public const string Accepted = "PDF, ảnh (PNG, JPG, WEBP, BMP), Excel (.xlsx, .xlsm, .xls, .xlsb), Word (.docx) hoặc CSV";
+
+    /// <summary>Kind of file, from its content. The name only separates formats that look the same inside. Null when not supported.</summary>
+    public static string? Extension(byte[] b, string name)
+    {
+        if (IsPdf(b)) return ".pdf";
+        if (IsPng(b)) return ".png";
+        if (IsJpeg(b)) return ".jpg";
+        if (IsWebp(b)) return ".webp";
+        if (IsBmp(b)) return ".bmp";
+        var ending = Path.GetExtension(name).ToLowerInvariant();
+        if (IsOldOffice(b)) return ending is ".doc" or ".ppt" or ".msg" ? null : ".xls";
+        if (IsZip(b))
+        {
+            try
+            {
+                using var zip = new System.IO.Compression.ZipArchive(new MemoryStream(b));
+                if (zip.GetEntry("xl/workbook.bin") is not null) return ".xlsb";
+                if (zip.GetEntry("word/document.xml") is not null) return ".docx";
+                if (zip.GetEntry("xl/workbook.xml") is not null || ending is ".xlsx" or ".xlsm") return zip.GetEntry("xl/vbaProject.bin") is not null || ending == ".xlsm" ? ".xlsm" : ".xlsx";
+            }
+            catch (InvalidDataException) { }
+            return null;
+        }
+        return ending is ".csv" or ".tsv" or ".txt" && b.Length > 0 && (b.AsSpan(0, Math.Min(b.Length, 4000)).IndexOf((byte)0) < 0 || (b[0] == 0xFF && b.Length > 1 && b[1] == 0xFE)) ? ".csv" : null;
+    }
 }

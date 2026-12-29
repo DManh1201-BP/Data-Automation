@@ -18,7 +18,7 @@ public sealed class AppendRequest
 }
 
 public sealed record AppendReport(int RowsWritten, int FirstRow, int LastRow, int RowsInserted, int FormulasBefore, int FormulasAfter,
-    List<string> ProtectedColumns, List<string> ChangedParts, int UnchangedParts);
+    List<string> ProtectedColumns, List<string> ChangedParts, int UnchangedParts, List<string>? NotCalculated = null);
 
 /// <summary>
 /// Adds records under the existing data of a worksheet. Blank prepared rows are used first; if there are not enough,
@@ -51,9 +51,8 @@ public sealed class XlsxAppender
         var sheet = _package.Xml(path);
         var data = sheet.Root!.Element(M + "sheetData")!;
         var formulasBefore = CountFormulas();
-        ExpandSharedFormulas(data);
-
-        var blanks = CountUsableBlankRows(data, info, request.Mapping.Keys);
+        var prefilled = info.Columns.Where(c => c.Prefilled).Select(c => c.Number).ToHashSet();
+        var blanks = CountUsableBlankRows(data, info, request.Mapping.Keys, prefilled);
         var lastUsable = info.LastDataRow + blanks;
         var needed = request.Records.Count - blanks;
         var contentBelow = data.Elements(M + "row").Any(r => RowNumber(r) > lastUsable && r.Elements(M + "c").Any(HasContent));
@@ -63,7 +62,13 @@ public sealed class XlsxAppender
 
         var shift = new RowShift(request.Sheet, inserted > 0 ? lastUsable + 1 : int.MaxValue, inserted,
             new[] { info.LastDataRow, lastUsable }.Distinct().Where(r => r > info.HeaderRow).ToList(), Math.Max(lastNew, lastUsable), info.HeaderRow);
-        MoveEverything(shift, path);
+        // Enough prepared rows: nothing moves, so no reference or rule in the workbook needs to change.
+        if (needed > 0)
+        {
+            foreach (var (_, sheetPath) in _package.Sheets) ExpandSharedFormulas(_package.Xml(sheetPath).Root!.Element(M + "sheetData"));
+            MoveEverything(shift, path);
+        }
+        var shared = SharedFormulas.Read(sheet.Root!);
 
         // The template row supplies styles and formulas: the last data row, or the first prepared row of an empty table.
         var rows = data.Elements(M + "row").ToDictionary(RowNumber);
@@ -71,36 +76,39 @@ public sealed class XlsxAppender
         var template = rows.TryGetValue(templateNumber, out var t) && templateNumber <= Math.Max(lastUsable, info.LastDataRow) ? new XElement(t) : null;
         var protectedColumns = template is null
             ? new HashSet<int>()
-            : template.Elements(M + "c").Where(c => c.Element(M + "f") is not null).Select(ColumnOf).ToHashSet();
+            : template.Elements(M + "c").Where(c => SheetInspector.IsRealFormula(shared.TextOf(c))).Select(ColumnOf).ToHashSet();
+        var written = new List<(string, int, int)>();
 
         var nextNumber = template is not null && info.LastDataRow > info.HeaderRow ? NextSequence(template, request.Mapping) : 1;
         for (var i = 0; i < request.Records.Count; i++)
         {
             var number = firstNew + i;
             var row = GetOrAddRow(data, rows, number);
-            if (template is not null) ApplyTemplate(template, templateNumber, row, number);
+            if (template is not null) ApplyTemplate(template, templateNumber, row, number, shared);
             foreach (var (column, field) in request.Mapping.OrderBy(m => m.Key))
             {
                 if (protectedColumns.Contains(column)) continue;
                 var cell = GetOrAddCell(row, column, number);
+                if (cell.Element(M + "f") is not null) continue;
                 if (field == "#") SetNumber(cell, nextNumber + i);
                 else if (request.Fields.TryGetValue(field, out var def)) SetValue(cell, request.Records[i].GetValueOrDefault(field), def.Type);
             }
+            written.AddRange(row.Elements(M + "c").Where(c => HasContent(c)).Select(c => (request.Sheet, ColumnOf(c), number)));
             var span = row.Elements(M + "c").Select(ColumnOf).ToList();
             if (row.Attribute("spans") is not null && span.Count > 0) row.SetAttributeValue("spans", $"{span.Min()}:{span.Max()}");
         }
         UpdateDimension(sheet);
-        ForceRecalculation(data, path);
+        var failed = Recalculate(written, path);
 
         var bytes = _package.Save();
         var changed = _package.ChangedParts.Where(_package.Has).OrderBy(p => p, StringComparer.Ordinal).ToList();
         var protectedNames = info.Columns.Where(c => protectedColumns.Contains(c.Number)).Select(c => $"{c.Letter} ({c.Header})").ToList();
-        return (bytes, new AppendReport(request.Records.Count, firstNew, lastNew, inserted, formulasBefore, CountFormulas(), protectedNames, changed, _package.PartNames.Count - changed.Count));
+        return (bytes, new AppendReport(request.Records.Count, firstNew, lastNew, inserted, formulasBefore, CountFormulas(), protectedNames, changed, _package.PartNames.Count - changed.Count, failed));
     }
 
     // ---------------------------------------------------------------- finding room
 
-    private int CountUsableBlankRows(XElement data, SheetInfo info, IEnumerable<int> mapped)
+    private int CountUsableBlankRows(XElement data, SheetInfo info, IEnumerable<int> mapped, HashSet<int> prefilled)
     {
         var rows = data.Elements(M + "row").ToDictionary(RowNumber);
         var columns = mapped.ToHashSet();
@@ -115,8 +123,8 @@ public sealed class XlsxAppender
                 count++;
                 continue;
             }
-            if (row.Elements(M + "c").Any(HasConstant)) break;
-            if (info.TotalRow is null && !LooksPrepared(row, reference, columns, info)) break;
+            if (row.Elements(M + "c").Any(c => HasConstant(c) && !prefilled.Contains(ColumnOf(c)))) break;
+            if (info.TotalRow is null && prefilled.Count == 0 && !LooksPrepared(row, reference, columns, info)) break;
             count++;
         }
         return count;
@@ -162,7 +170,13 @@ public sealed class XlsxAppender
         }
 
         var workbook = _package.Xml(_package.WorkbookPath);
-        foreach (var n in workbook.Descendants(M + "definedName")) n.Value = FormulaShifter.Shift(n.Value, "", shift);
+        foreach (var n in workbook.Descendants(M + "definedName"))
+        {
+            var updated = FormulaShifter.Shift(n.Value, "", shift);
+            if (updated == n.Value) continue;
+            n.Value = updated;
+            _package.MarkChanged(_package.WorkbookPath);
+        }
 
         foreach (var relation in _package.Relations(targetPath))
         {
@@ -274,7 +288,7 @@ public sealed class XlsxAppender
 
     // ---------------------------------------------------------------- writing cells
 
-    private static void ApplyTemplate(XElement template, int templateNumber, XElement row, int number)
+    private static void ApplyTemplate(XElement template, int templateNumber, XElement row, int number, SharedFormulas shared)
     {
         foreach (var a in template.Attributes().Where(a => a.Name.LocalName is "ht" or "customHeight" or "s" or "customFormat"))
             if (row.Attribute(a.Name) is null) row.SetAttributeValue(a.Name, a.Value);
@@ -283,11 +297,11 @@ public sealed class XlsxAppender
             var column = ColumnOf(source);
             var cell = GetOrAddCell(row, column, number);
             if (cell.Attribute("s") is null && source.Attribute("s") is { } style) cell.SetAttributeValue("s", style.Value);
-            if (source.Element(M + "f") is { } f && f.Attribute("t") is null && cell.Element(M + "f") is null && number != templateNumber)
+            if (shared.TextOf(source) is { } formula && (string?)source.Element(M + "f")!.Attribute("t") is null or "shared" && SheetInspector.IsRealFormula(formula) && cell.Element(M + "f") is null && number != templateNumber)
             {
                 cell.Attribute("t")?.Remove();
                 cell.RemoveNodes();
-                cell.Add(new XElement(M + "f", FormulaShifter.CopyTo(f.Value, number - templateNumber)));
+                cell.Add(new XElement(M + "f", FormulaShifter.CopyTo(formula, number - templateNumber)));
             }
         }
     }
@@ -353,8 +367,9 @@ public sealed class XlsxAppender
     // ---------------------------------------------------------------- sheet plumbing
 
     /// <summary>Shared formulas store the text once; giving each cell its own copy makes moving rows safe.</summary>
-    private static void ExpandSharedFormulas(XElement data)
+    private static void ExpandSharedFormulas(XElement? data)
     {
+        if (data is null) return;
         var masters = new Dictionary<string, (string Text, int Column, int Row)>();
         foreach (var cell in data.Descendants(M + "c").Where(c => (string?)c.Element(M + "f")?.Attribute("t") == "shared"))
         {
@@ -402,15 +417,17 @@ public sealed class XlsxAppender
         dimension.SetAttributeValue("ref", $"{CellRef.Make(cells.Min(c => c.Column), cells.Min(c => c.Row))}:{CellRef.Make(cells.Max(c => c.Column), cells.Max(c => c.Row))}");
     }
 
-    /// <summary>Drops stale results and asks Excel to calculate everything when the file is opened.</summary>
-    private void ForceRecalculation(XElement data, string sheetPath)
+    /// <summary>
+    /// Calculates what depends on the new rows and stores the results. Excel is asked to recalculate everything only
+    /// when that is safe, i.e. when no formula reads another workbook.
+    /// </summary>
+    private List<string> Recalculate(List<(string, int, int)> written, string sheetPath)
     {
-        foreach (var c in data.Descendants(M + "c").Where(c => c.Element(M + "f") is not null))
-        {
-            c.Element(M + "v")?.Remove();
-            c.Attribute("t")?.Remove();
-        }
         _package.MarkChanged(sheetPath);
+        var calculator = new FormulaCalculator(_package, _inspector);
+        var failed = calculator.Update(written);
+        RemoveCalculationOrder();
+        if (calculator.HasExternalLinks) return failed;
 
         var workbook = _package.Xml(_package.WorkbookPath).Root!;
         var calc = workbook.Element(M + "calcPr");
@@ -422,7 +439,12 @@ public sealed class XlsxAppender
         }
         calc.SetAttributeValue("fullCalcOnLoad", 1);
         _package.MarkChanged(_package.WorkbookPath);
+        return new List<string>();
+    }
 
+    /// <summary>The list does not know the new formulas; Excel builds it again without recalculating values.</summary>
+    private void RemoveCalculationOrder()
+    {
         var chain = _package.Relations(_package.WorkbookPath).FirstOrDefault(r => r.Type.EndsWith("/calcChain", StringComparison.Ordinal));
         if (chain is null) return;
         var relations = XlsxPackage.RelationsPath(_package.WorkbookPath);

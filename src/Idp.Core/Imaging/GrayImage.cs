@@ -127,4 +127,6 @@ public interface IImageCodec
 {
     GrayImage Decode(byte[] data);
     byte[] EncodeJpeg(GrayImage image);
+    /// <summary>Draws a worksheet so the reviewer can compare it with the extracted data.</summary>
+    byte[] DrawGrid(Idp.Core.Grid.GridPicture picture);
 }

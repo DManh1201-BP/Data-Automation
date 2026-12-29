@@ -68,10 +68,10 @@ export function Documents({ profiles }: { profiles: Profile[] }) {
       <div className={'drop' + (over ? ' over' : '')} onDragOver={(e) => { e.preventDefault(); setOver(true) }} onDragLeave={() => setOver(false)} onDrop={drop}>
         <div>
           <h1>Tải tài liệu lên</h1>
-          <p>Kéo thả hoặc chọn nhiều file cùng lúc: PDF, PNG, JPG, tối đa 25 MB mỗi file.</p>
+          <p>Kéo thả hoặc chọn nhiều file cùng lúc: PDF, ảnh, Excel (.xlsx, .xlsm, .xls, .xlsb), Word (.docx) hoặc CSV, tối đa 25 MB mỗi file.</p>
         </div>
         <button className="primary" disabled={uploading} onClick={() => input.current?.click()}>{uploading ? 'Đang tải lên…' : 'Chọn file'}</button>
-        <input ref={input} type="file" multiple hidden accept=".pdf,.png,.jpg,.jpeg" aria-label="Chọn tài liệu" onChange={(e) => { void upload([...(e.target.files ?? [])]); e.target.value = '' }} />
+        <input ref={input} type="file" multiple hidden accept=".pdf,.png,.jpg,.jpeg,.webp,.bmp,.xlsx,.xlsm,.xls,.xlsb,.docx,.csv,.tsv" aria-label="Chọn tài liệu" onChange={(e) => { void upload([...(e.target.files ?? [])]); e.target.value = '' }} />
       </div>
       {messages.length > 0 && <ul className="banner" role="alert">{messages.map((m) => <li key={m}>{m}</li>)}</ul>}
 

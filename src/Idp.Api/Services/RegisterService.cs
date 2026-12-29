@@ -76,7 +76,10 @@ public sealed class RegisterService
         // Held exclusively from reading to writing, so nobody's changes in between can be lost.
         await using var file = OpenFile(register.FilePath, write: true);
         var before = await ReadAsync(file, ct);
-        CheckHeadings(register, _exports.Inspect(ExportService.Open(before), register.Sheet, register.TypeId, register.HeaderRow));
+        var package = ExportService.Open(before);
+        var info = _exports.Inspect(package, register.Sheet, register.TypeId, register.HeaderRow);
+        CheckHeadings(register, info);
+        CheckNotEntered(register, package, info, mapping, records);
         var (after, report) = ExportService.Guard(() => new XlsxAppender(before).Append(new AppendRequest
         {
             Sheet = register.Sheet, HeaderRow = register.HeaderRow, Mapping = mapping, Records = records, Fields = ExportService.FieldsOf(_exports.Profile(register.TypeId))
@@ -122,7 +125,7 @@ public sealed class RegisterService
     private async Task<Workbook> KeepAsync(string name, byte[] content, Guid? parent, CancellationToken ct)
     {
         var w = new Workbook { FileName = name, SizeBytes = content.Length, ParentId = parent };
-        w.StoredName = $"{w.Id:N}.xlsx";
+        w.StoredName = w.Id.ToString("N") + Path.GetExtension(name).ToLowerInvariant();
         await File.WriteAllBytesAsync(_files.Workbook(w.StoredName), content, ct);
         _db.Workbooks.Add(w);
         return w;
@@ -135,13 +138,30 @@ public sealed class RegisterService
                 throw new UserException($"Cột {CellRef.ColumnName(column)} trong sổ không còn là \"{header}\". Hãy bỏ liên kết rồi ghép cột lại.", 409);
     }
 
+    /// <summary>The register may already contain the document because somebody typed it in by hand.</summary>
+    private void CheckNotEntered(Register register, XlsxPackage package, SheetInfo info, Dictionary<int, string> mapping, List<Dictionary<string, string?>> records)
+    {
+        var key = _exports.Profile(register.TypeId).DuplicateKey;
+        var columns = key.Select(k => mapping.FirstOrDefault(m => m.Value == k)).ToList();
+        if (key.Count == 0 || columns.Any(c => c.Value is null)) return;
+        var inspector = new SheetInspector(package);
+        var seen = new HashSet<string>();
+        foreach (var record in records)
+        {
+            var expected = columns.Where(c => !string.IsNullOrWhiteSpace(record.GetValueOrDefault(c.Value))).ToDictionary(c => c.Key, c => record[c.Value]!);
+            if (expected.Count != columns.Count || !seen.Add(string.Join('|', expected.Values))) continue;
+            if (inspector.FindRow(register.Sheet, info, expected) is { } row)
+                throw new UserException($"{string.Join(", ", expected.Values)} đã có trong sổ ở dòng {row}, nên chưa ghi gì.", 409);
+        }
+    }
+
     /// <summary>Accepts a path copied from Windows Explorer, which comes in quotation marks.</summary>
     private static string CleanPath(string? path)
     {
         var p = (path ?? "").Trim().Trim('"').Trim();
         if (p.Length == 0) throw new UserException("Hãy nhập đường dẫn của file Excel.");
         if (!Path.IsPathFullyQualified(p)) throw new UserException("Cần đường dẫn đầy đủ, ví dụ D:\\NhanSu\\nghi-phep.xlsx.");
-        if (!p.EndsWith(".xlsx", StringComparison.OrdinalIgnoreCase)) throw new UserException("Chỉ dùng được file .xlsx.");
+        if (Path.GetExtension(p).ToLowerInvariant() is not (".xlsx" or ".xlsm")) throw new UserException("Sổ Excel phải là file .xlsx hoặc .xlsm. Với file .xls, hãy mở bằng Excel và lưu lại thành .xlsx.");
         return Path.GetFullPath(p);
     }
 
@@ -164,6 +184,6 @@ public sealed class RegisterService
         file.Position = 0;
         await file.CopyToAsync(buffer, ct);
         var bytes = buffer.ToArray();
-        return FileKind.IsZip(bytes) ? bytes : throw new UserException("Đây không phải là file .xlsx hợp lệ, hoặc file đang đặt mật khẩu.");
+        return FileKind.IsZip(bytes) ? bytes : throw new UserException("Đây không phải là file Excel hợp lệ, hoặc file đang đặt mật khẩu.");
     }
 }

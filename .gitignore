@@ -12,3 +12,8 @@ tools/poppler/
 docs/*.docx
 *.user
 appsettings.Local.json
+# Customer files and customer-specific settings never belong in this public repository
+config/profiles.local/
+samples/private/
+samples/**/INV-PACK*
+*.xlsm

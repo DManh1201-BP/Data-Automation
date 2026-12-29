@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using Idp.Core.Grid;
 using Idp.Core.Imaging;
 using SkiaSharp;
 
@@ -40,6 +41,48 @@ public sealed class SkiaImageCodec : IImageCodec
         using var picture = SKImage.FromBitmap(bitmap);
         using var data = picture.Encode(SKEncodedImageFormat.Jpeg, 82);
         return data.ToArray();
+    }
+
+    public byte[] DrawGrid(GridPicture picture)
+    {
+        // Text stays sharp when the reviewer zooms in, but very large sheets must still fit in memory.
+        var scale = Math.Min(2f, (float)Math.Sqrt(24_000_000.0 / ((double)picture.Width * picture.Height)));
+        using var bitmap = new SKBitmap(new SKImageInfo((int)(picture.Width * scale), (int)(picture.Height * scale), SKColorType.Rgba8888, SKAlphaType.Opaque));
+        using var canvas = new SKCanvas(bitmap);
+        canvas.Clear(SKColors.White);
+        canvas.Scale(scale);
+        using var border = new SKPaint { Color = new SKColor(0xC4, 0xD0, 0xDA), Style = SKPaintStyle.Stroke, StrokeWidth = 1 };
+        using var ink = new SKPaint { Color = SKColors.Black, IsAntialias = true };
+        using var normal = new SKFont(SKTypeface.Default, 15);
+        foreach (var cell in picture.Cells)
+        {
+            var box = new SKRect(cell.X, cell.Y, cell.X + cell.W, cell.Y + cell.H);
+            canvas.DrawRect(box, border);
+            canvas.Save();
+            canvas.ClipRect(new SKRect(box.Left + 5, box.Top, box.Right - 5, box.Bottom));
+            using var other = FontFor(cell.Text, normal);
+            var font = other ?? normal;
+            var width = font.MeasureText(cell.Text);
+            var x = cell.Right && width < cell.W - 14 ? box.Right - 7 - width : box.Left + 7;
+            canvas.DrawText(cell.Text, x, box.Top + 20, font, ink);
+            canvas.Restore();
+        }
+        canvas.Flush();
+        using var image = SKImage.FromBitmap(bitmap);
+        using var data = image.Encode(SKEncodedImageFormat.Jpeg, 85);
+        return data.ToArray();
+    }
+
+    /// <summary>Another font when the default one lacks a character, for example in Chinese item names.</summary>
+    private static SKFont? FontFor(string text, SKFont font)
+    {
+        foreach (var rune in text.EnumerateRunes())
+        {
+            if (rune.Value < 0x250 || font.ContainsGlyph(rune.Value)) continue;
+            var typeface = SKFontManager.Default.MatchCharacter(rune.Value);
+            return typeface is null ? null : new SKFont(typeface, font.Size);
+        }
+        return null;
     }
 
     /// <summary>Phone cameras store photos sideways and put the rotation in EXIF.</summary>

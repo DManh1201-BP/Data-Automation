@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { api, type DocSummary, type Profile, type Register, type SheetInfo } from './api'
+import { api, type DocSummary, type Profile, type Register, type Report, type SheetInfo } from './api'
 import { when } from './format'
 import { fieldOptions, firstCopies, Mapping, proposeMapping, type Mode } from './Mapping'
 
@@ -24,7 +24,7 @@ export function Registers({ profiles }: { profiles: Profile[] }) {
     setMessage(null)
     try {
       const done = await api.writeRegister(r.id, documents.map((d) => d.id))
-      setMessage({ text: `Đã ghi ${done.report.rowsWritten} dòng vào ${r.name} (dòng ${done.report.firstRow} đến ${done.report.lastRow}).` })
+      setMessage({ text: `Đã ghi ${done.report.rowsWritten} dòng vào ${r.name} (dòng ${done.report.firstRow} đến ${done.report.lastRow}).${missing(done.report)}` })
     } catch (e) { setMessage({ text: (e as Error).message, bad: true }) } finally { setBusy(''); void load() }
   }
 
@@ -73,6 +73,9 @@ export function Registers({ profiles }: { profiles: Profile[] }) {
   )
 }
 
+/** Formulas that could not be calculated outside Excel are named, never silently left empty. */
+export const missing = (r: Report) => r.notCalculated?.length ? ` Có ${r.notCalculated.length} công thức chưa tính được ở đây, hãy mở sổ và kiểm tra: ${r.notCalculated.slice(0, 5).join(', ')}.` : ''
+
 function Add({ profiles, onDone, onCancel }: { profiles: Profile[]; onDone: (name: string) => void; onCancel?: () => void }) {
   const [path, setPath] = useState('')
   const [name, setName] = useState('')
@@ -96,7 +99,7 @@ function Add({ profiles, onDone, onCancel }: { profiles: Profile[]; onDone: (nam
       setPath(r.path)
       setSheets(r.sheets)
       setInfo(r.info)
-      setName((n) => n || r.path.split(/[\\/]/).pop()!.replace(/\.xlsx$/i, ''))
+      setName((n) => n || r.path.split(/[\\/]/).pop()!.replace(/\.xls[xm]$/i, ''))
     } catch (e) { setInfo(null); setError((e as Error).message) } finally { setBusy(false) }
   }
 
@@ -116,7 +119,7 @@ function Add({ profiles, onDone, onCancel }: { profiles: Profile[]; onDone: (nam
       {error && <p className="banner" role="alert">{error}</p>}
       <form className="linkform" onSubmit={(e) => { e.preventDefault(); void open() }}>
         <label>Loại tài liệu
-          <select value={typeId} required onChange={(e) => { setTypeId(e.target.value); setMode('documents'); if (info) void open(info.sheet, undefined, e.target.value) }}>
+          <select value={typeId} required onChange={(e) => { setTypeId(e.target.value); setMode(profiles.find((p) => p.id === e.target.value)?.defaultMode ?? 'documents'); if (info) void open(info.sheet, undefined, e.target.value) }}>
             <option value="" disabled>Chọn loại</option>
             {profiles.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
           </select>
