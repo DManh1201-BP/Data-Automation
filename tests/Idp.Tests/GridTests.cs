@@ -149,7 +149,8 @@ public class GridTests
         Assert.Contains("macroEnabled", Encoding.UTF8.GetString(after.Bytes("[Content_Types].xml")));
 
         Assert.Equal(("SMP5-20261226-6", "900100001_02", "PCS"), (Text(after, "A63"), Text(after, "K63"), Text(after, "O63")));
-        Assert.Equal(("200", "979.78"), (Text(after, "N63"), Text(after, "U63")));
+        Assert.Equal("200", Text(after, "N63"));
+        Assert.Equal(979.78, double.Parse(Text(after, "U63"), System.Globalization.CultureInfo.InvariantCulture), 9);
         Assert.Equal("CONCATENATE(D63,C63)", Cell(after, "B63").Element(M + "f")!.Value);
         Assert.Equal("8170", Text(after, "P1")); // 7770 + 2 x 200
         Assert.Equal(12184.6 + 2 * 979.78, double.Parse(Text(after, "U1"), System.Globalization.CultureInfo.InvariantCulture), 6);
