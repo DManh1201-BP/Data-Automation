@@ -35,7 +35,9 @@ jobs:
           (dotnet run --project src/Idp.Api -c Release --no-build > api.log 2>&1 &)
           for i in $(seq 60); do curl -sf http://localhost:5080/api/system && break; sleep 1; done
           node tests/e2e/e2e.mjs || { tail -60 api.log; exit 1; }
-      - run: cd artifacts/e2e && tar cz 01* 03* 04-export-invoice* 08* 10* | base64 -w 4000 | sed 's/^/B64:/'
+      - name: Print results
+        if: always()
+        run: cd artifacts/e2e && tar cz 01* 11* 12* delivery* | base64 -w 4000 | sed 's/^/B64:/'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,0 +1,217 @@
+{
+  "id": "commercial_invoice",
+  "name": "Invoice, packing list xuất khẩu",
+  "defaultMode": "rows",
+  "keywords": [
+    [
+      "commercial invoice",
+      3
+    ],
+    [
+      "invoice",
+      2
+    ],
+    [
+      "packing list",
+      2
+    ],
+    [
+      "consignee",
+      2
+    ],
+    [
+      "made in vietnam",
+      1
+    ],
+    [
+      "say total",
+      1
+    ],
+    [
+      "unit price",
+      1
+    ],
+    [
+      "inv no",
+      1.5
+    ]
+  ],
+  "sheets": [
+    "Invoice",
+    "INV"
+  ],
+  "duplicateKey": [
+    "invoiceNo"
+  ],
+  "fields": [
+    {
+      "name": "invoiceNo",
+      "label": "Số invoice",
+      "type": "code",
+      "aliases": [
+        "inv no",
+        "invoice no",
+        "invoice number",
+        "no"
+      ],
+      "required": true
+    },
+    {
+      "name": "issueDate",
+      "label": "Ngày invoice",
+      "type": "date",
+      "aliases": [
+        "date",
+        "invoice date"
+      ],
+      "required": true
+    },
+    {
+      "name": "totalQuantity",
+      "label": "Tổng số lượng",
+      "type": "number",
+      "aliases": [
+        "total quantity"
+      ],
+      "required": false,
+      "totalOf": "quantity"
+    },
+    {
+      "name": "totalAmount",
+      "label": "Tổng tiền",
+      "type": "money",
+      "aliases": [
+        "total amount"
+      ],
+      "required": false,
+      "totalOf": "amount"
+    }
+  ],
+  "table": {
+    "columns": [
+      {
+        "name": "stt",
+        "label": "STT",
+        "type": "integer",
+        "aliases": [
+          "no",
+          "stt",
+          "item"
+        ],
+        "required": false
+      },
+      {
+        "name": "partNo",
+        "label": "Mã hàng",
+        "type": "code",
+        "aliases": [
+          "part no",
+          "part number",
+          "item no",
+          "item code"
+        ],
+        "required": true
+      },
+      {
+        "name": "poNo",
+        "label": "PO",
+        "type": "code",
+        "aliases": [
+          "po",
+          "po no",
+          "po number",
+          "p/o no"
+        ],
+        "required": true
+      },
+      {
+        "name": "modelNo",
+        "label": "Model",
+        "type": "code",
+        "aliases": [
+          "model",
+          "model no",
+          "lg no"
+        ],
+        "required": false
+      },
+      {
+        "name": "description",
+        "label": "Mô tả",
+        "type": "text",
+        "aliases": [
+          "description",
+          "commodity",
+          "description of goods"
+        ],
+        "required": false
+      },
+      {
+        "name": "quantity",
+        "label": "Số lượng",
+        "type": "number",
+        "aliases": [
+          "q'ty",
+          "qty",
+          "quantity",
+          "quantity (pcs)",
+          "q'ty (pcs)"
+        ],
+        "required": true
+      },
+      {
+        "name": "unit",
+        "label": "ĐVT",
+        "type": "text",
+        "aliases": [
+          "unit"
+        ],
+        "required": false
+      },
+      {
+        "name": "unitPrice",
+        "label": "Đơn giá",
+        "type": "money",
+        "aliases": [
+          "unit price",
+          "unit price (usd)",
+          "price"
+        ],
+        "required": true
+      },
+      {
+        "name": "amount",
+        "label": "Thành tiền",
+        "type": "money",
+        "aliases": [
+          "amount",
+          "amount (usd)",
+          "total amount (usd)",
+          "total amount"
+        ],
+        "required": true
+      }
+    ]
+  },
+  "rules": [
+    {
+      "kind": "rowProduct",
+      "a": "quantity",
+      "b": "unitPrice",
+      "result": "amount",
+      "tolerance": 0.01
+    },
+    {
+      "kind": "columnSum",
+      "column": "amount",
+      "field": "totalAmount",
+      "tolerance": 0.05
+    },
+    {
+      "kind": "columnSum",
+      "column": "quantity",
+      "field": "totalQuantity",
+      "tolerance": 0.001
+    }
+  ]
+}

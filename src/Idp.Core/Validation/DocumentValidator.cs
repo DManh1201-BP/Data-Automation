@@ -113,7 +113,7 @@ public static class DocumentValidator
                     decimal? a = ValueParser.ToDecimal(rows[r].Get(rule.A!)), b = ValueParser.ToDecimal(rows[r].Get(rule.B!)), actual = ValueParser.ToDecimal(rows[r].Get(rule.Result!));
                     if (a is null || b is null || actual is null) continue;
                     var expected = rule.Kind == "rowProduct" ? a.Value * b.Value : a.Value - b.Value;
-                    if (Math.Abs(expected - actual.Value) <= 1) continue;
+                    if (Math.Abs(expected - actual.Value) <= (rule.Tolerance ?? 1)) continue;
                     var sign = rule.Kind == "rowProduct" ? "×" : "−";
                     issues.Add(new Issue
                     {
@@ -125,15 +125,15 @@ public static class DocumentValidator
             case "columnSum":
                 var cells = rows.Select(r => ValueParser.ToDecimal(r.Get(rule.Column!))).ToList();
                 if (F(rule.Field) is { } total && cells.Count > 0 && cells.All(c => c is not null))
-                    Compare(cells.Sum(c => c!.Value), total, rule.Field!, $"Tổng cột {ColumnLabel(rule.Column)}", 1);
+                    Compare(cells.Sum(c => c!.Value), total, rule.Field!, $"Tổng cột {ColumnLabel(rule.Column)}", rule.Tolerance ?? 1);
                 break;
             case "fieldSum":
                 if (F(rule.A) is { } x && F(rule.B) is { } y && F(rule.Result) is { } z)
-                    Compare(x + y, z, rule.Result!, $"{FieldLabel(rule.A)} + {FieldLabel(rule.B)}", 1);
+                    Compare(x + y, z, rule.Result!, $"{FieldLabel(rule.A)} + {FieldLabel(rule.B)}", rule.Tolerance ?? 1);
                 break;
             case "percentOf":
                 if (F(rule.A) is { } whole && F(rule.Percent) is { } percent && F(rule.Result) is { } part)
-                    Compare(Math.Round(whole * percent / 100), part, rule.Result!, $"{FieldLabel(rule.A)} × {Show(percent)}%", 5);
+                    Compare(Math.Round(whole * percent / 100), part, rule.Result!, $"{FieldLabel(rule.A)} × {Show(percent)}%", rule.Tolerance ?? 5);
                 break;
             case "dateOrder":
                 var from = fields.FirstOrDefault(f => f.Name == rule.A)?.Value;
@@ -154,7 +154,7 @@ public static class DocumentValidator
         }
     }
 
-    private static string Show(decimal d) => d.ToString("#,##0.##", Vi);
+    private static string Show(decimal d) => d.ToString("#,##0.######", Vi);
 
     private static CultureInfo MakeCulture()
     {

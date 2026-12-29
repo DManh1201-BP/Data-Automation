@@ -41,7 +41,7 @@ public sealed class DocumentService
     public async Task<Document> UploadAsync(string fileName, byte[] content, CancellationToken ct)
     {
         var name = Path.GetFileName(fileName);
-        var extension = FileKind.Extension(content) ?? throw new UserException($"{name}: chỉ nhận file PDF, PNG hoặc JPG.");
+        var extension = FileKind.Extension(content, name) ?? throw new UserException($"{name}: chỉ nhận {FileKind.Accepted}.");
         var hash = Convert.ToHexString(SHA256.HashData(content));
         if (await _db.Documents.AsNoTracking().FirstOrDefaultAsync(d => d.Sha256 == hash, ct) is { } same)
             throw new UserException($"{name}: trùng hoàn toàn với \"{same.FileName}\" đã tải lên trước đó.", 409);
@@ -70,9 +70,10 @@ public sealed class DocumentService
             var pages = await _reader.ReadAsync(_files.Document(document.StoredName), ct);
             foreach (var page in pages.Where(p => p.Preview is not null))
                 await File.WriteAllBytesAsync(_files.Page(id, page.Number), _codec.EncodeJpeg(page.Preview!), ct);
-            document.PageCount = pages.Count;
+            document.PageCount = pages.Any(p => p.Grid is not null) ? 1 : pages.Count;
 
             var result = await _extractor.ExtractAsync(pages, document.TypeChosenByUser ? document.TypeId : null, ct);
+            if (result.Picture is not null) await File.WriteAllBytesAsync(_files.Page(id, 1), _codec.DrawGrid(result.Picture), ct);
             var profile = _catalog.Find(result.TypeId)!;
             try
             {

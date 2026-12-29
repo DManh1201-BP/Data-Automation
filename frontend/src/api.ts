@@ -1,5 +1,5 @@
 export type FieldDef = { name: string; label: string; type: string; required: boolean }
-export type Profile = { id: string; name: string; fields: FieldDef[]; columns: FieldDef[] | null }
+export type Profile = { id: string; name: string; defaultMode: 'documents' | 'rows'; fields: FieldDef[]; columns: FieldDef[] | null }
 export type Box = { page: number; x: number; y: number; w: number; h: number }
 export type Value = { name: string; value: string | null; confidence: number; source: string; box: Box | null }
 export type Issue = { severity: 'error' | 'warning'; code: string; message: string; field: string | null; row: number | null; suggestion: string | null }
@@ -13,11 +13,11 @@ export type DocDetail = DocSummary & {
   history: { action: string; detail: string; at: string }[]
 }
 export type Workbook = { id: string; fileName: string; sizeBytes: number; parentId: string | null; createdAt: string }
-export type SheetColumn = { number: number; letter: string; header: string; suggested: string | null; hasFormula: boolean }
+export type SheetColumn = { number: number; letter: string; header: string; suggested: string | null; hasFormula: boolean; prefilled: boolean; sample: string }
 export type SheetInfo = { sheet: string; headerRow: number; firstDataRow: number; lastDataRow: number; totalRow: number | null; columns: SheetColumn[]; preview: string[][] }
 export type Report = {
   rowsWritten: number; firstRow: number; lastRow: number; rowsInserted: number; formulasBefore: number; formulasAfter: number
-  protectedColumns: string[]; changedParts: string[]; unchangedParts: number
+  protectedColumns: string[]; changedParts: string[]; unchangedParts: number; notCalculated: string[] | null
 }
 export type ExportRequest = { workbookId: string; sheet: string; headerRow: number; typeId: string; mode: 'documents' | 'rows'; mapping: Record<number, string>; documentIds: string[] }
 export type ExportEntry = { id: string; sheet: string; typeId: string; createdAt: string; resultWorkbookId: string; fileName: string; documents: number; report: Report }

@@ -5,6 +5,8 @@ namespace Idp.Core.Model;
 /// <summary>One recognised word. Coordinates are page pixels, confidence is 0..1.</summary>
 public sealed record Word(int X, int Y, int W, int H, double Confidence, string Text)
 {
+    /// <summary>Exact value when the source stores one (a number or date cell), in canonical form.</summary>
+    public string? Canonical { get; init; }
     public double CenterX => X + W / 2.0;
     public double CenterY => Y + H / 2.0;
     public int Right => X + W;
@@ -32,6 +34,8 @@ public sealed class PageLayout
     public List<Word> Words { get; init; } = new();
     public List<RuleLine> Horizontal { get; init; } = new();
     public List<RuleLine> Vertical { get; init; } = new();
+    /// <summary>Set when the page is a worksheet, a CSV file or a Word document instead of a picture.</summary>
+    public Idp.Core.Grid.GridSheet? Grid { get; init; }
     /// <summary>Straightened page without ruling lines; null when the text came straight from a PDF.</summary>
     public GrayImage? Clean { get; init; }
     /// <summary>What the reviewer sees next to the extracted data. Same coordinates as Words.</summary>

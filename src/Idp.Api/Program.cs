@@ -33,6 +33,7 @@ builder.Services.AddSingleton(ai);
 builder.Services.AddSingleton(ProfileCatalog.Load(Path.Combine(root, "config", "profiles")));
 builder.Services.AddSingleton<IOcrEngine>(new TesseractOcr(tools));
 builder.Services.AddSingleton<IImageCodec, SkiaImageCodec>();
+builder.Services.AddSingleton<Idp.Core.Grid.ILegacyWorkbookReader, LegacyWorkbookReader>();
 builder.Services.AddSingleton<DocumentReader>();
 builder.Services.AddSingleton<DocumentExtractor>();
 builder.Services.AddSingleton<ProcessingQueue>();

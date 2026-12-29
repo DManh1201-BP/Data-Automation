@@ -20,10 +20,11 @@ public sealed class ExportService
     public async Task<Workbook> UploadAsync(string fileName, byte[] content, CancellationToken ct)
     {
         var name = Path.GetFileName(fileName);
-        if (!FileKind.IsZip(content) || !name.EndsWith(".xlsx", StringComparison.OrdinalIgnoreCase)) throw new UserException("Chỉ nhận file Excel .xlsx.");
+        var extension = FileKind.Extension(content, name);
+        if (extension is not (".xlsx" or ".xlsm")) throw new UserException("Sổ Excel phải là file .xlsx hoặc .xlsm.");
         Open(content);
         var workbook = new Workbook { FileName = name, SizeBytes = content.Length };
-        workbook.StoredName = $"{workbook.Id:N}.xlsx";
+        workbook.StoredName = workbook.Id.ToString("N") + extension;
         await File.WriteAllBytesAsync(_files.Workbook(workbook.StoredName), content, ct);
         _db.Workbooks.Add(workbook);
         await _db.SaveChangesAsync(ct);
@@ -46,7 +47,8 @@ public sealed class ExportService
         var fields = FieldsOf(Profile(typeId)).Values.ToList();
         // Any register can have a numbering column, even when the document type has no table.
         if (fields.All(f => f.Name != "stt")) fields.Add(new FieldDef { Name = "stt", Label = "STT", Type = "integer", Aliases = { "stt", "tt", "số thứ tự" } });
-        return Guard(() => new SheetInspector(package).Inspect(sheet, fields, headerRow));
+        var hints = Profile(typeId).RegisterHints.GetValueOrDefault(sheet);
+        return Guard(() => new SheetInspector(package).Inspect(sheet, fields, headerRow, hints));
     }
 
     /// <summary>The rows exactly as they would be written, for the preview and for the real export.</summary>
@@ -90,7 +92,7 @@ public sealed class ExportService
 
         // The uploaded file is never changed: every export creates a new version.
         var result = new Workbook { FileName = source.FileName, SizeBytes = output.Length, ParentId = source.Id };
-        result.StoredName = $"{result.Id:N}.xlsx";
+        result.StoredName = result.Id.ToString("N") + Path.GetExtension(source.StoredName);
         await File.WriteAllBytesAsync(_files.Workbook(result.StoredName), output, ct);
         var export = new Export
         {

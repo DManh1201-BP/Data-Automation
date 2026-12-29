@@ -9,7 +9,8 @@ namespace Idp.Api.Endpoints;
 
 public static class ApiEndpoints
 {
-    private const string Xlsx = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    private static string ExcelType(string name) => name.EndsWith(".xlsm", StringComparison.OrdinalIgnoreCase)
+        ? "application/vnd.ms-excel.sheet.macroEnabled.12" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
     public static void MapApi(this WebApplication app)
     {
@@ -21,7 +22,7 @@ public static class ApiEndpoints
         });
         api.MapGet("/profiles", (ProfileCatalog c) => c.All.Select(p => new
         {
-            p.Id, p.Name, fields = p.Fields.Select(Describe), columns = p.Table?.Columns.Select(Describe)
+            p.Id, p.Name, p.DefaultMode, fields = p.Fields.Select(Describe), columns = p.Table?.Columns.Select(Describe)
         }));
         api.MapGet("/dashboard", DashboardAsync);
         MapDocuments(api.MapGroup("/documents"));
@@ -91,8 +92,8 @@ public static class ApiEndpoints
         api.MapGet("/workbooks/{id:guid}/file", async (Guid id, ExportService s, FileStore files, CancellationToken ct) =>
         {
             var w = await s.FindAsync(id, ct);
-            var name = w.ParentId is null ? w.FileName : $"{Path.GetFileNameWithoutExtension(w.FileName)}-{w.CreatedAt.ToLocalTime():yyyyMMdd-HHmm}.xlsx";
-            return Results.File(files.Workbook(w.StoredName), Xlsx, name);
+            var name = w.ParentId is null ? w.FileName : $"{Path.GetFileNameWithoutExtension(w.FileName)}-{w.CreatedAt.ToLocalTime():yyyyMMdd-HHmm}{Path.GetExtension(w.StoredName)}";
+            return Results.File(files.Workbook(w.StoredName), ExcelType(w.StoredName), name);
         });
 
         api.MapGet("/registers", async (RegisterService s, CancellationToken ct) => await s.ListAsync(ct));

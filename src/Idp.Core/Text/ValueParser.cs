@@ -6,6 +6,7 @@ namespace Idp.Core.Text;
 /// <summary>Turns text as printed on a Vietnamese document into a canonical value, or null when it cannot be read.</summary>
 public static class ValueParser
 {
+    private static readonly string[] Months = { "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec" };
     private static readonly char[] Edge = { ' ', ':', ';', '|', '_' };
 
     public static string? Parse(string? raw, string type)
@@ -85,6 +86,13 @@ public static class ValueParser
         var iso = Regex.Match(s, @"^\s*(\d{4})-(\d{2})-(\d{2})\s*$");
         if (iso.Success) return Iso(iso.Groups[3].Value, iso.Groups[2].Value, iso.Groups[1].Value);
         var m = Regex.Match(s, @"(\d{1,2})\s*[/.\-]\s*(\d{1,2})\s*[/.\-]\s*(\d{4})");
+        if (!m.Success)
+        {
+            // "26 DEC 2026", "17 FEBRUARY 2024"
+            var e = Regex.Match(s, @"(\d{1,2})[\s\-]+([A-Za-z]{3,9})\.?[\s\-,]+(\d{4})");
+            var month = e.Success ? Array.IndexOf(Months, e.Groups[2].Value[..3].ToLowerInvariant()) + 1 : 0;
+            if (month > 0) return Iso(e.Groups[1].Value, month.ToString(CultureInfo.InvariantCulture), e.Groups[3].Value);
+        }
         // "Ngày 13 tháng 10 năm 2026" with accents and spaces removed
         if (!m.Success) m = Regex.Match(TextNorm.Compact(s), @"(\d{1,2})thang(\d{1,2})n[a-z]{1,3}(\d{4})");
         return m.Success ? Iso(m.Groups[1].Value, m.Groups[2].Value, m.Groups[3].Value) : null;

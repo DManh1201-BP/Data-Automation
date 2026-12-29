@@ -13,6 +13,12 @@ public sealed class DocProfile
     public List<FieldDef> Fields { get; set; } = new();
     public TableDef? Table { get; set; }
     public List<RuleDef> Rules { get; set; } = new();
+    /// <summary>"rows" when each table line normally becomes its own row in the register.</summary>
+    public string DefaultMode { get; set; } = "documents";
+    /// <summary>Worksheet names that hold this document when the input is a workbook with many sheets.</summary>
+    public List<string> Sheets { get; set; } = new();
+    /// <summary>Known registers whose headings are missing or ambiguous: sheet name, then column letter to field.</summary>
+    public Dictionary<string, Dictionary<string, string>> RegisterHints { get; set; } = new();
 
     public IEnumerable<(string Phrase, double Weight)> WeightedKeywords() =>
         Keywords.Where(k => k.Length == 2).Select(k => (k[0].GetString() ?? "", k[1].GetDouble()));
@@ -40,7 +46,31 @@ public sealed class FieldDef
     /// <summary>Take the value from the total row of this table column.</summary>
     public string? TotalOf { get; set; }
 
+    /// <summary>The value must match this expression; it is also searched for where the label is missing.</summary>
+    public string? Pattern { get; set; }
+    /// <summary>Reads the value from another sheet of the same workbook.</summary>
+    public LookupDef? Lookup { get; set; }
+    /// <summary>Builds the value from another field of the same row.</summary>
+    public DeriveDef? Derive { get; set; }
+
     public bool IsNumeric => Type is "money" or "number" or "integer" or "percent";
+}
+
+public sealed class LookupDef
+{
+    public string Sheet { get; set; } = "";
+    public string Key { get; set; } = "";
+    /// <summary>Compare only the first characters of the key, e.g. a part number without its version.</summary>
+    public int KeyLength { get; set; }
+    public string KeyColumn { get; set; } = "";
+    public string ValueColumn { get; set; } = "";
+}
+
+public sealed class DeriveDef
+{
+    public string From { get; set; } = "";
+    public string Pattern { get; set; } = "";
+    public string Replace { get; set; } = "";
 }
 
 /// <summary>rowProduct, rowDifference, columnSum, fieldSum, percentOf, dateOrder</summary>
@@ -53,6 +83,8 @@ public sealed class RuleDef
     public string? Column { get; set; }
     public string? Field { get; set; }
     public string? Percent { get; set; }
+    /// <summary>Allowed difference; 1 suits amounts in dong, foreign currencies need less.</summary>
+    public decimal? Tolerance { get; set; }
 }
 
 public sealed class ProfileCatalog
@@ -64,11 +96,19 @@ public sealed class ProfileCatalog
 
     public static ProfileCatalog Load(string directory)
     {
-        var files = Directory.GetFiles(directory, "*.json");
-        if (files.Length == 0) throw new InvalidOperationException($"No document profiles found in {directory}");
-        return new ProfileCatalog(files.Select(f =>
-            JsonSerializer.Deserialize<DocProfile>(File.ReadAllText(f), Options)
-            ?? throw new InvalidOperationException($"Profile {f} is empty")));
+        var profiles = Read(directory).ToDictionary(p => p.Id);
+        if (profiles.Count == 0) throw new InvalidOperationException($"No document profiles found in {directory}");
+        // Private profiles sit next to the public ones, are not part of the repository, and win when the id is the same.
+        var local = directory.TrimEnd('/', '\\') + ".local";
+        if (Directory.Exists(local))
+            foreach (var p in Read(local)) profiles[p.Id] = p;
+        return new ProfileCatalog(profiles.Values);
+    }
+
+    private static IEnumerable<DocProfile> Read(string directory)
+    {
+        foreach (var file in Directory.GetFiles(directory, "*.json"))
+            yield return JsonSerializer.Deserialize<DocProfile>(File.ReadAllText(file), Options) ?? throw new InvalidOperationException($"Profile {file} is empty");
     }
 
     public DocProfile? Find(string? id) => All.FirstOrDefault(p => p.Id == id);

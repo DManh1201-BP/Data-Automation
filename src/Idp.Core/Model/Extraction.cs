@@ -11,7 +11,7 @@ public sealed class FieldValue
     public string Name { get; set; } = "";
     public string? Value { get; set; }
     public double Confidence { get; set; }
-    /// <summary>text (PDF text layer), ocr, reread (confirmed by arithmetic), sequence (row numbers), ai, user</summary>
+    /// <summary>text (PDF text layer), ocr, reread (confirmed by arithmetic), sequence (row numbers), sheet (cell value), lookup (other sheet), ai, user</summary>
     public string Source { get; set; } = "ocr";
     public SourceBox? Box { get; set; }
 }
@@ -40,5 +40,7 @@ public sealed class ExtractionResult
     public List<FieldValue> Fields { get; set; } = new();
     public List<RowValue> Rows { get; set; } = new();
     public string RawText { get; set; } = "";
+    /// <summary>The worksheet that was read, laid out for the preview. Null for pages and pictures.</summary>
+    public Idp.Core.Grid.GridPicture? Picture { get; set; }
     public string? Get(string name) => Fields.FirstOrDefault(f => f.Name == name)?.Value;
 }
